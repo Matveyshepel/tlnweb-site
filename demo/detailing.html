@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLOSS Detailing — Tallinn</title>
+<meta name="description" content="Демо-сайт детейлинг-студии от студии TLN Web.">
+<meta name="theme-color" content="#050607">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050607;--bg2:#0b0d10;--ink:#eef3f6;--mut:#7f8a93;--cy:#3ee8ff;--cy2:#2b7bff;--line:rgba(238,243,246,.1);--disp:"Oswald",Impact,sans-serif;--sans:"Manrope",system-ui,sans-serif;--pad:clamp(16px,4vw,60px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:hidden}
+html.lenis,html.lenis body{height:auto}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+::selection{background:var(--cy);color:#000}
+
+.dbar{position:relative;z-index:70;background:#000;color:#8d98a1;font-size:12px;display:flex;justify-content:center;gap:10px;padding:7px 12px}
+.dbar a{color:var(--cy);font-weight:700}
+.tln{position:fixed;left:16px;bottom:16px;z-index:80;display:flex;align-items:center;gap:10px;background:#fff;color:#111;border-radius:99px;padding:8px 8px 8px 14px;font:700 13px/1 var(--sans);box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.tln i{width:8px;height:8px;border-radius:50%;background:#ff5b14;animation:pulse 2s infinite}
+.tln a{background:#111;color:#fff;border-radius:99px;padding:9px 14px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,91,20,.6)}70%,100%{box-shadow:0 0 0 10px rgba(255,91,20,0)}}
+
+nav{position:absolute;top:30px;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad)}
+.logo{font-family:var(--disp);font-weight:700;font-size:26px;letter-spacing:.12em;display:flex;align-items:center;gap:10px}
+.logo i{width:24px;height:24px;border-radius:6px;background:linear-gradient(135deg,var(--cy),var(--cy2));transform:rotate(45deg) scale(.7)}
+.nl{display:flex;gap:30px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#b9c3ca}
+.nl a:hover{color:var(--cy)}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;padding:3px}
+.lang button{background:none;border:0;padding:5px 10px;border-radius:6px;font-size:12px;font-weight:800;color:var(--mut);cursor:pointer}
+.lang button.on{background:var(--cy);color:#000}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;background:var(--cy);color:#001014;padding:16px 28px;border-radius:10px;font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.08em;border:0;cursor:pointer;transition:transform .3s,box-shadow .3s;box-shadow:0 0 40px rgba(62,232,255,.25)}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 60px rgba(62,232,255,.45)}
+.btn:hover::after{left:130%}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid rgba(238,243,246,.3);box-shadow:none}
+
+[data-split] .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.05em;margin-bottom:-.05em}
+[data-split] .c{display:inline-block}
+[data-split]:not([data-done]) .c{transform:translateY(110%)}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;display:flex;align-items:center;padding:0 var(--pad)}
+.hero .bg{position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1485291571150-772bcfc10da5?auto=format&fit=crop&w=2200&q=78") 70% center/cover;will-change:transform}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(5,6,7,.95) 0%,rgba(5,6,7,.6) 45%,rgba(5,6,7,.1) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 30%)}
+.sweep{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(62,232,255,.18) 48%,rgba(255,255,255,.28) 50%,rgba(62,232,255,.18) 52%,transparent 60%);background-size:250% 100%;animation:sweep 5s ease-in-out infinite;mix-blend-mode:screen}
+@keyframes sweep{0%{background-position:150% 0}60%,100%{background-position:-60% 0}}
+.hin{position:relative;z-index:3;max-width:760px}
+.htag{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.25em;text-transform:uppercase;color:var(--cy);margin-bottom:20px;border:1px solid rgba(62,232,255,.3);padding:8px 14px;border-radius:99px;background:rgba(62,232,255,.06)}
+.htag i{width:6px;height:6px;border-radius:50%;background:var(--cy);box-shadow:0 0 10px var(--cy)}
+.htitle{font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:clamp(70px,13vw,220px);line-height:.86;letter-spacing:-.01em}
+.shine{background:linear-gradient(100deg,#9aa6ae 0%,#fff 20%,#9aa6ae 35%,#e9f5f8 50%,#6f7b84 70%,#fff 85%,#9aa6ae 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:chrome 6s linear infinite}
+.htitle .c{background:inherit;-webkit-background-clip:text;background-clip:text}
+@keyframes chrome{to{background-position:-200% 0}}
+.hero h1{font-family:var(--disp);font-weight:500;text-transform:uppercase;font-size:clamp(22px,2.6vw,38px);letter-spacing:.02em;line-height:1.1;margin:18px 0 18px}
+.hero h1 b{color:var(--cy);font-weight:500}
+.hero p{color:#b3bec6;max-width:480px;margin-bottom:32px}
+.hcta{display:flex;gap:12px;flex-wrap:wrap}
+.hstats{position:absolute;right:var(--pad);bottom:40px;z-index:3;display:flex;gap:40px}
+.hstats b{display:block;font-family:var(--disp);font-size:44px;font-weight:600;line-height:1}
+.hstats small{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.12em}
+
+section{padding:clamp(80px,10vw,150px) var(--pad);position:relative}
+.kick{font-size:12px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--cy);margin-bottom:16px}
+.h2{font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:clamp(44px,7vw,120px);line-height:.9}
+.h2 .o{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:56px}
+.head p{color:var(--mut);max-width:360px}
+
+/* services */
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sc{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;background:var(--bg2);border:1px solid var(--line);isolation:isolate;transform-style:preserve-3d;transition:transform .2s ease-out}
+.sc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter .6s;filter:saturate(.7) brightness(.75)}
+.sc::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(5,6,7,.95) 10%,rgba(5,6,7,.2) 60%)}
+.sc .gl{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(62,232,255,.25),transparent 45%);opacity:0;transition:opacity .4s}
+.sc:hover .gl{opacity:1}
+.sc:hover img{transform:scale(1.08);filter:saturate(1.05) brightness(.9)}
+.sc .in{position:absolute;left:0;right:0;bottom:0;padding:26px;z-index:2}
+.sc .n{font-family:var(--disp);color:var(--cy);font-size:14px;letter-spacing:.1em}
+.sc h3{font-family:var(--disp);font-weight:600;text-transform:uppercase;font-size:30px;line-height:1;margin:6px 0 8px}
+.sc p{color:#b3bec6;font-size:14px}
+.sc .pr{position:absolute;top:20px;right:20px;z-index:2;font-weight:800;font-size:13px;background:rgba(5,6,7,.7);backdrop-filter:blur(8px);border:1px solid var(--line);padding:6px 12px;border-radius:99px}
+
+/* before after */
+.ba{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/8;user-select:none;touch-action:pan-y;cursor:ew-resize;border:1px solid var(--line)}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .before{filter:saturate(.25) brightness(.6) contrast(.85) sepia(.35) blur(.6px)}
+.ba .dirt{position:absolute;inset:0;opacity:.55;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .03' numOctaves='4'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 1.4 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ba .after{filter:saturate(1.25) contrast(1.08) brightness(1.05);clip-path:inset(0 0 0 50%)}
+.ba .hd{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--cy);box-shadow:0 0 20px var(--cy);transform:translateX(-1px)}
+.ba .hd b{position:absolute;top:50%;left:50%;width:56px;height:56px;border-radius:50%;transform:translate(-50%,-50%);background:var(--cy);color:#001014;display:grid;place-items:center;font-size:20px;box-shadow:0 0 30px rgba(62,232,255,.6)}
+.ba .lb{position:absolute;top:20px;font-family:var(--disp);text-transform:uppercase;letter-spacing:.15em;font-size:14px;background:rgba(5,6,7,.7);padding:8px 14px;border-radius:8px}
+.ba .lb.l{left:20px}.ba .lb.r{right:20px;color:var(--cy)}
+
+/* packages */
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.p{position:relative;border-radius:22px;padding:34px;background:var(--bg2);border:1px solid var(--line);display:flex;flex-direction:column}
+.p.hot{border:0;background:linear-gradient(var(--bg2),var(--bg2)) padding-box,conic-gradient(from var(--a,0deg),var(--cy),var(--cy2),transparent 40%,var(--cy)) border-box;border:1.5px solid transparent;animation:spinb 4s linear infinite}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spinb{to{--a:360deg}}
+.p .tg{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;background:var(--cy);color:#001014;padding:5px 10px;border-radius:6px;margin-bottom:16px}
+.p h3{font-family:var(--disp);text-transform:uppercase;font-size:30px;font-weight:600}
+.p .d{color:var(--mut);font-size:14px}
+.p .am{font-family:var(--disp);font-size:64px;font-weight:600;line-height:1;margin:24px 0 20px}
+.p .am small{font-size:16px;color:var(--mut);font-family:var(--sans)}
+.p ul{list-style:none;flex:1;margin-bottom:28px}
+.p li{padding:10px 0;border-top:1px solid var(--line);font-size:15px;display:flex;gap:10px}
+.p li::before{content:"✓";color:var(--cy);font-weight:800}
+.p .btn{justify-content:center}
+
+/* process */
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:20px}
+.line{position:absolute;left:0;right:0;top:27px;height:2px;background:var(--line)}
+.line i{position:absolute;inset:0;background:linear-gradient(90deg,var(--cy2),var(--cy));transform-origin:left;transform:scaleX(0);box-shadow:0 0 14px var(--cy)}
+.st{position:relative;padding-top:80px}
+.st b{position:absolute;top:0;left:0;width:56px;height:56px;border-radius:14px;background:var(--bg);border:1.5px solid var(--cy);display:grid;place-items:center;font-family:var(--disp);font-size:20px;color:var(--cy)}
+.st h4{font-family:var(--disp);text-transform:uppercase;font-size:24px;font-weight:600;margin-bottom:6px}
+.st p{color:var(--mut);font-size:15px}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:stretch}
+.box{border-radius:22px;border:1px solid var(--line);background:var(--bg2);padding:34px}
+.lbl{font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin:20px 0 10px}
+.lbl:first-child{margin-top:0}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.opt{border:1px solid var(--line);border-radius:12px;padding:14px;text-align:left;background:none;cursor:pointer;transition:.3s}
+.opt b{display:block;font-family:var(--disp);text-transform:uppercase;font-size:18px;font-weight:500}
+.opt small{color:var(--mut);font-size:12px}
+.opt.on{border-color:var(--cy);background:rgba(62,232,255,.08);box-shadow:0 0 0 1px var(--cy) inset}
+.adds{display:grid;gap:8px}
+.add{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer}
+.add input{accent-color:var(--cy);width:18px;height:18px;margin-right:10px}
+.add span{display:flex;align-items:center}
+.total{display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,#0d1a20,#071014);border-color:rgba(62,232,255,.25)}
+.total .sum{font-family:var(--disp);font-size:clamp(70px,8vw,120px);font-weight:600;line-height:.9;color:var(--cy);text-shadow:0 0 40px rgba(62,232,255,.35)}
+.total p{color:var(--mut);margin:10px 0 24px}
+.total input{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:14px 0;font-size:16px;outline:0;margin-bottom:8px}
+.total input:focus{border-color:var(--cy)}
+.ok{display:none;color:var(--cy);margin-top:12px;font-size:14px}
+
+.ct{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-top:1px solid var(--line);padding-top:40px;margin-top:70px}
+.ct h4{font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--cy);margin-bottom:6px}
+.ct p{font-family:var(--disp);font-size:24px}
+footer{padding:50px var(--pad) 90px;border-top:1px solid var(--line);color:var(--mut);font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+footer .big{width:100%;font-family:var(--disp);font-weight:700;font-size:26vw;line-height:.8;text-align:center;margin-bottom:30px}
+
+@media (max-width:900px){
+  .nl{display:none}
+  .hero{align-items:flex-end;padding-bottom:180px}
+  .hero::before{background:linear-gradient(0deg,rgba(5,6,7,.98) 30%,rgba(5,6,7,.3) 100%)}
+  .hstats{left:var(--pad);right:auto;gap:24px;bottom:96px}
+  .hstats b{font-size:30px}
+  .sg,.pk,.calc{grid-template-columns:1fr}
+  .sc{aspect-ratio:16/11}
+  .ba{aspect-ratio:4/3}
+  .steps{grid-template-columns:1fr 1fr;row-gap:40px}
+  .line{display:none}
+  .opts{grid-template-columns:1fr}
+  .ct{grid-template-columns:1fr}
+  .tln span{display:none}
+  .tln{left:auto;right:12px;bottom:64px}
+}
+</style>
+</head>
+<body>
+<div class="dbar"><span data-i="bar"></span><a href="../index.html" data-i="back"></a></div>
+<div class="tln"><i></i><span data-i="tln"></span><a href="https://wa.me/37256220747?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%BA%D0%B0%D0%BA%20%D0%B4%D0%B5%D0%BC%D0%BE%20%D0%B4%D0%B5%D1%82%D0%B5%D0%B9%D0%BB%D0%B8%D0%BD%D0%B3%D0%B0" target="_blank" rel="noopener" data-i="tlnBtn"></a></div>
+
+<nav>
+  <a href="#" class="logo"><i></i>GLOSS</a>
+  <div class="nl"><a href="#services" data-i="n1"></a><a href="#result" data-i="n2"></a><a href="#packages" data-i="n3"></a><a href="#calc" data-i="n4"></a></div>
+  <div class="lang"><button data-l="ru" class="on">RU</button><button data-l="et">ET</button></div>
+</nav>
+
+<header class="hero">
+  <div class="bg"></div>
+  <div class="sweep"></div>
+  <div class="hin">
+    <div class="htag"><i></i><span data-i="tag"></span></div>
+    <div class="htitle shine">GLOSS</div>
+    <h1 data-i="h1"></h1>
+    <p data-i="sub"></p>
+    <div class="hcta"><a href="#calc" class="btn" data-i="cta"></a><a href="#result" class="btn ghost" data-i="cta2"></a></div>
+  </div>
+  <div class="hstats">
+    <div><b data-count="2400" data-suf="+">0</b><small data-i="hs1"></small></div>
+    <div><b data-count="5" data-suf=" ★">0</b><small data-i="hs2"></small></div>
+    <div><b data-count="3" data-suf=" г">0</b><small data-i="hs3"></small></div>
+  </div>
+</header>
+
+<section id="services">
+  <div class="head"><div><div class="kick" data-i="sK"></div><h2 class="h2" data-split data-i="sT"></h2></div><p data-i="sP" data-reveal></p></div>
+  <div class="sg">
+    <div class="sc tilt" data-reveal><img src="https://images.unsplash.com/photo-1780558852670-3f49298ecc1f?auto=format&fit=crop&w=900&q=72" alt=""><i class="gl"></i><span class="pr" data-i="v1p"></span><div class="in"><span class="n">01</span><h3 data-i="v1"></h3><p data-i="v1d"></p></div></div>
+    <div class="sc tilt" data-reveal><img src="https://images.unsplash.com/photo-1632823469850-2f77dd9c7f93?auto=format&fit=crop&w=900&q=72" alt=""><i class="gl"></i><span class="pr" data-i="v2p"></span><div class="in"><span class="n">02</span><h3 data-i="v2"></h3><p data-i="v2d"></p></div></div>
+    <div class="sc tilt" data-reveal><img src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=900&q=72" alt=""><i class="gl"></i><span class="pr" data-i="v3p"></span><div class="in"><span class="n">03</span><h3 data-i="v3"></h3><p data-i="v3d"></p></div></div>
+    <div class="sc tilt" data-reveal><img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=900&q=72" alt=""><i class="gl"></i><span class="pr" data-i="v4p"></span><div class="in"><span class="n">04</span><h3 data-i="v4"></h3><p data-i="v4d"></p></div></div>
+    <div class="sc tilt" data-reveal><img src="https://images.unsplash.com/photo-1532268116505-8c59cc37d2e6?auto=format&fit=crop&w=900&q=72" alt=""><i class="gl"></i><span class="pr" data-i="v5p"></span><div class="in"><span class="n">05</span><h3 data-i="v5"></h3><p data-i="v5d"></p></div></div>
+    <div class="sc tilt" data-reveal><img src="https://images.unsplash.com/photo-1508974239320-0a029497e820?auto=format&fit=crop&w=900&q=72" alt=""><i class="gl"></i><span class="pr" data-i="v6p"></span><div class="in"><span class="n">06</span><h3 data-i="v6"></h3><p data-i="v6d"></p></div></div>
+  </div>
+</section>
+
+<section id="result" style="padding-top:0">
+  <div class="head"><div><div class="kick" data-i="rK"></div><h2 class="h2" data-split data-i="rT"></h2></div><p data-i="rP" data-reveal></p></div>
+  <div class="ba" id="ba" data-reveal>
+    <img class="before" src="https://images.unsplash.com/photo-1530675706010-bc677ce30ab6?auto=format&fit=crop&w=1800&q=75" alt="">
+    <div class="dirt"></div>
+    <img class="after" src="https://images.unsplash.com/photo-1530675706010-bc677ce30ab6?auto=format&fit=crop&w=1800&q=75" alt="">
+    <span class="lb l" data-i="bf"></span><span class="lb r" data-i="af"></span>
+    <div class="hd"><b>⇆</b></div>
+  </div>
+</section>
+
+<section id="packages" style="background:var(--bg2)">
+  <div class="head"><div><div class="kick" data-i="pK"></div><h2 class="h2" data-split data-i="pT"></h2></div><p data-i="pP" data-reveal></p></div>
+  <div class="pk">
+    <div class="p" data-reveal><h3>Fresh</h3><div class="d" data-i="k1d"></div><div class="am">79 €</div><ul><li data-i="k1a"></li><li data-i="k1b"></li><li data-i="k1c"></li></ul><a href="#calc" class="btn ghost" data-i="choose"></a></div>
+    <div class="p hot" data-reveal><span class="tg" data-i="pop"></span><h3>Gloss</h3><div class="d" data-i="k2d"></div><div class="am">249 €</div><ul><li data-i="k2a"></li><li data-i="k2b"></li><li data-i="k2c"></li><li data-i="k2e"></li></ul><a href="#calc" class="btn" data-i="choose"></a></div>
+    <div class="p" data-reveal><h3>Ceramic</h3><div class="d" data-i="k3d"></div><div class="am">590 €</div><ul><li data-i="k3a"></li><li data-i="k3b"></li><li data-i="k3c"></li><li data-i="k3e"></li></ul><a href="#calc" class="btn ghost" data-i="choose"></a></div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="kick" data-i="wK"></div>
+  <h2 class="h2" data-split data-i="wT" style="margin-bottom:60px"></h2>
+  <div class="steps">
+    <div class="line"><i></i></div>
+    <div class="st"><b>01</b><h4 data-i="w1"></h4><p data-i="w1d"></p></div>
+    <div class="st"><b>02</b><h4 data-i="w2"></h4><p data-i="w2d"></p></div>
+    <div class="st"><b>03</b><h4 data-i="w3"></h4><p data-i="w3d"></p></div>
+    <div class="st"><b>04</b><h4 data-i="w4"></h4><p data-i="w4d"></p></div>
+  </div>
+</section>
+
+<section id="calc" style="background:var(--bg2)">
+  <div class="head"><div><div class="kick" data-i="cK"></div><h2 class="h2" data-split data-i="cT"></h2></div><p data-i="cP" data-reveal></p></div>
+  <div class="calc">
+    <div class="box" data-reveal>
+      <div class="lbl" data-i="l1"></div>
+      <div class="opts" data-g="car">
+        <button class="opt on" data-v="1"><b data-i="car1"></b><small data-i="car1d"></small></button>
+        <button class="opt" data-v="1.2"><b data-i="car2"></b><small data-i="car2d"></small></button>
+        <button class="opt" data-v="1.4"><b data-i="car3"></b><small data-i="car3d"></small></button>
+      </div>
+      <div class="lbl" data-i="l2"></div>
+      <div class="opts" data-g="pkg">
+        <button class="opt" data-v="79"><b>Fresh</b><small>79 €</small></button>
+        <button class="opt on" data-v="249"><b>Gloss</b><small>249 €</small></button>
+        <button class="opt" data-v="590"><b>Ceramic</b><small>590 €</small></button>
+      </div>
+      <div class="lbl" data-i="l3"></div>
+      <div class="adds">
+        <label class="add"><span><input type="checkbox" data-add="45"><span data-i="a1"></span></span><b>+45 €</b></label>
+        <label class="add"><span><input type="checkbox" data-add="60"><span data-i="a2"></span></span><b>+60 €</b></label>
+        <label class="add"><span><input type="checkbox" data-add="35"><span data-i="a3"></span></span><b>+35 €</b></label>
+      </div>
+    </div>
+    <form class="box total" data-reveal onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block';this.querySelectorAll('input').forEach(i=>i.value='')">
+      <div><div class="lbl" data-i="tot"></div><div class="sum"><span id="sum">249</span> €</div><p data-i="totP"></p></div>
+      <div><input required data-ph="fN"><input required type="tel" data-ph="fT"><button class="btn" style="width:100%;justify-content:center;margin-top:14px" data-i="fB"></button><p class="ok" data-i="ok"></p></div>
+    </form>
+  </div>
+  <div class="ct">
+    <div><h4 data-i="c1"></h4><p>Näidise 12, Tallinn</p></div>
+    <div><h4 data-i="c2"></h4><p data-i="c2v"></p></div>
+    <div><h4 data-i="c3"></h4><p>+372 5000 0000</p></div>
+  </div>
+</section>
+
+<footer><div class="big shine">GLOSS</div><span data-i="foot"></span><span>Design: TLN Web</span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const T={ru:{bar:"Демо-сайт от студии TLN Web · компания вымышленная",back:"← на сайт студии",tln:"Хотите такой сайт? Сделаем за 7 дней",tlnBtn:"Связаться",
+n1:"Услуги",n2:"До / после",n3:"Пакеты",n4:"Расчёт",tag:"Детейлинг-студия · Таллинн",h1:"Ваш автомобиль <b>как из салона</b>",sub:"Полировка, керамика, химчистка и защитная плёнка. Работаем с премиальной химией и даём гарантию на результат.",cta:"Рассчитать цену",cta2:"До и после",
+hs1:"авто сделано",hs2:"в Google",hs3:"гарантия",
+sK:"Услуги",sT:"Что мы <span class='o'>делаем</span>",sP:"Каждая машина проходит проверку под светом — отдаём только идеальный результат.",
+v1:"Полировка",v1d:"Убираем царапины и голограммы, возвращаем глубину цвета",v1p:"от 190 €",v2:"Керамика",v2d:"Защита кузова до 3 лет, эффект мокрого блеска",v2p:"от 390 €",v3:"Химчистка салона",v3d:"Кожа, ткань, потолок — глубокая чистка и защита",v3p:"от 120 €",v4:"Детейлинг-мойка",v4d:"Двухфазная мойка, чистка дисков, воск",v4p:"от 49 €",v5:"Фары",v5d:"Полировка и защита фар — ясный свет ночью",v5p:"от 60 €",v6:"Плёнка PPF",v6d:"Антигравийная защита капота и бампера",v6p:"от 690 €",
+rK:"Результат",rT:"До <span class='o'>/</span> после",rP:"Потяните ползунок, чтобы увидеть разницу после пакета Gloss.",bf:"До",af:"После",
+pK:"Пакеты",pT:"Выберите <span class='o'>уровень</span>",pP:"Фиксированные цены для легковых авто. Внедорожники — по калькулятору ниже.",
+k1d:"Быстро освежить",k1a:"Детейлинг-мойка",k1b:"Чистка салона",k1c:"Воск 1 месяц",
+pop:"Выбор клиентов",k2d:"Блеск как с завода",k2a:"Одношаговая полировка",k2b:"Химчистка салона",k2c:"Чистка фар",k2e:"Защита 6 месяцев",
+k3d:"Максимальная защита",k3a:"Двухшаговая полировка",k3b:"Керамика 3 года",k3c:"Керамика дисков",k3e:"Обслуживание 1 год",choose:"Выбрать",
+wK:"Процесс",wT:"Как мы <span class='o'>работаем</span>",w1:"Осмотр",w1d:"Бесплатная диагностика ЛКП и салона",w2:"Подготовка",w2d:"Мойка, деконтаминация, оклейка",w3:"Работа",w3d:"Полировка и защита в чистом боксе",w4:"Выдача",w4d:"Проверка под светом и рекомендации",
+cK:"Калькулятор",cT:"Узнайте <span class='o'>цену</span>",cP:"Выберите авто и пакет — цена посчитается сразу. Оставьте номер, и мы перезвоним.",
+l1:"Тип авто",car1:"Седан",car1d:"Хэтчбек, купе",car2:"Кроссовер",car2d:"SUV средний",car3:"Внедорожник",car3d:"Большой SUV, минивэн",l2:"Пакет",l3:"Дополнительно",a1:"Озонирование салона",a2:"Керамика стёкол",a3:"Чистка моторного отсека",
+tot:"Итого",totP:"Окончательная цена после осмотра. Без скрытых доплат.",fN:"Ваше имя",fT:"Телефон",fB:"Записаться",ok:"Спасибо! Это демо — на настоящем сайте заявка сразу придёт в студию.",
+c1:"Адрес",c2:"Часы",c2v:"Пн–Сб 9–19",c3:"Телефон",foot:"© 2026 GLOSS Detailing — вымышленная компания, демо-сайт"},
+et:{bar:"TLN Web stuudio demoleht · ettevõte on väljamõeldud",back:"← stuudio lehele",tln:"Tahate sellist lehte? Teeme 7 päevaga",tlnBtn:"Võta ühendust",
+n1:"Teenused",n2:"Enne / pärast",n3:"Paketid",n4:"Hinnaarvutus",tag:"Detailingustuudio · Tallinn",h1:"Teie auto <b>nagu salongist</b>",sub:"Poleerimine, keraamika, keemiline puhastus ja kaitsekile. Kasutame premium-keemiat ja anname tulemusele garantii.",cta:"Arvuta hind",cta2:"Enne ja pärast",
+hs1:"autot tehtud",hs2:"Google'is",hs3:"garantii",
+sK:"Teenused",sT:"Mida me <span class='o'>teeme</span>",sP:"Iga auto läbib kontrolli valguse all — anname üle ainult ideaalse tulemuse.",
+v1:"Poleerimine",v1d:"Eemaldame kriimud ja hologrammid, taastame värvi sügavuse",v1p:"alates 190 €",v2:"Keraamika",v2d:"Kere kaitse kuni 3 aastat, märja läike efekt",v2p:"alates 390 €",v3:"Salongi puhastus",v3d:"Nahk, kangas, lagi — sügavpuhastus ja kaitse",v3p:"alates 120 €",v4:"Detailing-pesu",v4d:"Kahefaasiline pesu, velgede puhastus, vaha",v4p:"alates 49 €",v5:"Esituled",v5d:"Tulede poleerimine ja kaitse — selge valgus öösel",v5p:"alates 60 €",v6:"PPF kile",v6d:"Kivitäkete kaitse kapotile ja põrkerauale",v6p:"alates 690 €",
+rK:"Tulemus",rT:"Enne <span class='o'>/</span> pärast",rP:"Lohistage liugurit, et näha vahet pärast Gloss paketti.",bf:"Enne",af:"Pärast",
+pK:"Paketid",pT:"Valige <span class='o'>tase</span>",pP:"Fikseeritud hinnad sõiduautodele. Maasturid — allpool kalkulaatoriga.",
+k1d:"Kiire värskendus",k1a:"Detailing-pesu",k1b:"Salongi puhastus",k1c:"Vaha 1 kuu",
+pop:"Klientide valik",k2d:"Läige nagu tehasest",k2a:"Üheastmeline poleerimine",k2b:"Salongi keemiline puhastus",k2c:"Esitulede puhastus",k2e:"Kaitse 6 kuud",
+k3d:"Maksimaalne kaitse",k3a:"Kaheastmeline poleerimine",k3b:"Keraamika 3 aastat",k3c:"Velgede keraamika",k3e:"Hooldus 1 aasta",choose:"Vali",
+wK:"Protsess",wT:"Kuidas me <span class='o'>töötame</span>",w1:"Ülevaatus",w1d:"Tasuta värvi ja salongi diagnostika",w2:"Ettevalmistus",w2d:"Pesu, dekontaminatsioon, teipimine",w3:"Töö",w3d:"Poleerimine ja kaitse puhtas boksis",w4:"Üleandmine",w4d:"Kontroll valguse all ja soovitused",
+cK:"Kalkulaator",cT:"Uuri <span class='o'>hinda</span>",cP:"Valige auto ja pakett — hind arvutatakse kohe. Jätke number ja helistame tagasi.",
+l1:"Auto tüüp",car1:"Sedaan",car1d:"Luukpära, kupee",car2:"Linnamaastur",car2d:"Keskmine SUV",car3:"Maastur",car3d:"Suur SUV, minivän",l2:"Pakett",l3:"Lisaks",a1:"Salongi osoonimine",a2:"Klaaside keraamika",a3:"Mootoriruumi puhastus",
+tot:"Kokku",totP:"Lõplik hind pärast ülevaatust. Ilma varjatud lisatasudeta.",fN:"Teie nimi",fT:"Telefon",fB:"Broneeri",ok:"Aitäh! See on demo — päris lehel jõuab päring kohe stuudiosse.",
+c1:"Aadress",c2:"Ajad",c2v:"E–L 9–19",c3:"Telefon",foot:"© 2026 GLOSS Detailing — väljamõeldud ettevõte, demoleht"}};
+const split=el=>{const tmp=document.createElement("div");tmp.innerHTML=el.innerHTML;const parts=[];tmp.childNodes.forEach(n=>{const o=n.nodeType===1&&n.classList.contains("o");(n.textContent||"").split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){parts.push(" ");return}parts.push('<span class="w">'+[...w].map(c=>'<span class="c'+(o?' o':'')+'">'+c+'</span>').join("")+'</span>')})});el.innerHTML=parts.join("")};
+function setLang(l){document.documentElement.lang=l;
+  document.querySelectorAll("[data-i]").forEach(e=>{const v=T[l][e.dataset.i];if(v!==undefined)e.innerHTML=v});
+  document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=T[l][e.dataset.ph]);
+  document.querySelectorAll("[data-split]").forEach(split);
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
+  if(window.ScrollTrigger)ScrollTrigger.refresh()}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+setLang(navigator.language.startsWith("et")?"et":"ru");
+
+gsap.registerPlugin(ScrollTrigger);
+let lenis=null;
+if(typeof Lenis!=="undefined"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){lenis=new Lenis({lerp:.09});lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const id=a.getAttribute("href");if(id.length<2)return;const t=document.querySelector(id);if(!t)return;e.preventDefault();lenis?lenis.scrollTo(t,{duration:1.5}):t.scrollIntoView({behavior:"smooth"})}));
+const reveal=(el,d)=>{if(el.dataset.done)return;el.dataset.done=1;gsap.fromTo(el.querySelectorAll(".c"),{y:0,yPercent:110},{yPercent:0,duration:1,ease:"expo.out",stagger:.03,delay:d||0})};
+gsap.fromTo(".htitle",{clipPath:"inset(0 100% 0 0)",x:-40},{clipPath:"inset(0 0% 0 0)",x:0,duration:1.6,ease:"expo.inOut",delay:.2});
+gsap.fromTo(".hero .bg",{scale:1.2,xPercent:6},{scale:1,xPercent:0,duration:2.6,ease:"expo.out"});
+gsap.from(".htag,.hero h1,.hero p,.hcta,.hstats,nav",{y:24,autoAlpha:0,duration:.9,stagger:.08,delay:.6,ease:"power3.out"});
+gsap.to(".hero .bg",{yPercent:15,scale:1.08,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+document.querySelectorAll("[data-split]").forEach(el=>{if(el.closest(".hero"))return;ScrollTrigger.create({trigger:el,start:"top 88%",once:true,onEnter:()=>reveal(el)})});
+gsap.utils.toArray("[data-reveal]").forEach(el=>gsap.from(el,{y:50,autoAlpha:0,duration:1,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 92%"}}));
+document.querySelectorAll("[data-count]").forEach(el=>{const v=+el.dataset.count,o={v:0};gsap.to(o,{v,duration:2.2,delay:1,ease:"power2.out",onUpdate:()=>el.textContent=Math.round(o.v).toLocaleString("ru-RU")+(el.dataset.suf||"")})});
+gsap.to(".line i",{scaleX:1,ease:"none",scrollTrigger:{trigger:".steps",start:"top 75%",end:"bottom 55%",scrub:true}});
+gsap.from(".st",{y:30,autoAlpha:0,stagger:.15,duration:.8,ease:"power3.out",scrollTrigger:{trigger:".steps",start:"top 80%"}});
+/* tilt + glare */
+if(matchMedia("(pointer:fine)").matches)document.querySelectorAll(".tilt").forEach(el=>{el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;el.style.setProperty("--mx",x*100+"%");el.style.setProperty("--my",y*100+"%");el.style.transform="perspective(900px) rotateY("+(x-.5)*8+"deg) rotateX("+(.5-y)*8+"deg)"});el.addEventListener("pointerleave",()=>el.style.transform="")});
+/* before / after */
+const ba=document.getElementById("ba"),aft=ba.querySelector(".after"),hd=ba.querySelector(".hd");let drag=false;
+function setBA(x){const r=ba.getBoundingClientRect(),p=Math.max(0,Math.min(1,(x-r.left)/r.width));aft.style.clipPath="inset(0 0 0 "+p*100+"%)";hd.style.left=p*100+"%"}
+ba.addEventListener("pointerdown",e=>{drag=true;ba.setPointerCapture(e.pointerId);setBA(e.clientX)});
+ba.addEventListener("pointermove",e=>{if(drag)setBA(e.clientX)});
+ba.addEventListener("pointerup",()=>drag=false);
+ScrollTrigger.create({trigger:ba,start:"top 70%",once:true,onEnter:()=>{const o={p:.85};gsap.to(o,{p:.5,duration:1.6,ease:"power3.inOut",onStart(){aft.style.clipPath="inset(0 0 0 85%)"},onUpdate(){aft.style.clipPath="inset(0 0 0 "+o.p*100+"%)";hd.style.left=o.p*100+"%"}})}});
+/* calculator */
+const sumEl=document.getElementById("sum");let shown=249;
+function calc(){const car=+document.querySelector('[data-g="car"] .on').dataset.v,pkg=+document.querySelector('[data-g="pkg"] .on').dataset.v;
+  const add=[...document.querySelectorAll("[data-add]:checked")].reduce((s,i)=>s+ +i.dataset.add,0);const tot=Math.round(pkg*car+add);
+  const o={v:shown};gsap.to(o,{v:tot,duration:.6,ease:"power2.out",onUpdate:()=>{sumEl.textContent=Math.round(o.v)}});shown=tot}
+document.querySelectorAll("[data-g]").forEach(g=>g.addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;e.preventDefault();g.querySelectorAll(".opt").forEach(x=>x.classList.toggle("on",x===b));calc()}));
+document.querySelectorAll("[data-add]").forEach(i=>i.addEventListener("change",calc));
+document.querySelectorAll('#packages .btn').forEach((b,k)=>b.addEventListener("click",()=>{const opts=document.querySelectorAll('[data-g="pkg"] .opt');opts.forEach((o,j)=>o.classList.toggle("on",j===k));calc()}));
+</script>
+</body>
+</html>

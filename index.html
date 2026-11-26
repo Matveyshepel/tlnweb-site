@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TLN Web — сайты для бизнеса в Таллинне</title>
+<meta name="description" content="Веб-студия в Таллинне: сайты для малого бизнеса за 7 дней, ведение Instagram и реклама в Instagram, Facebook и Google.">
+<meta name="theme-color" content="#07080b">
+<link rel="canonical" href="https://tlnweb.ee/">
+<meta name="google-site-verification" content="JRsSQrIUIft9tsfCC9Dz5H3mzkkJzFGXtMqByr7165M" />
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tlnweb.ee/">
+<meta property="og:site_name" content="TLN Web">
+<meta property="og:title" content="TLN Web — сайты для бизнеса в Таллинне">
+<meta property="og:description" content="Веб-студия в Таллинне: сайты для малого бизнеса за 7 дней, ведение Instagram и реклама в Instagram, Facebook и Google.">
+<meta property="og:image" content="https://tlnweb.ee/assets/kolm-desk.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07080b; --bg2:#0d0f14; --ink:#f4f6fa; --mut:#8b919c; --line:rgba(255,255,255,.09);
+  --acc:#3b7bff; --accb:#1d4ed8; --acc2:#9db9ff; --card:#0d0f14; --disp:"Unbounded",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+  --pad:clamp(16px,4vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden}
+main,footer{overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--accb);color:#fff}
+
+/* layers */
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}
+.z{position:relative;z-index:2}
+.glow{position:fixed;z-index:0;pointer-events:none;width:70vmax;height:70vmax;left:50%;top:62%;transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side,rgba(59,123,255,.24),rgba(157,185,255,.07) 55%,transparent 75%);filter:blur(20px)}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:60;padding:18px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:18px;transition:transform .5s cubic-bezier(.7,0,.2,1),background .4s}
+header.hide{transform:translateY(-110%)}
+header.solid{background:rgba(7,8,11,.74);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.logo{font-family:var(--disp);font-weight:900;font-size:20px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 18px var(--acc);display:inline-block}
+nav.links{display:flex;gap:30px;font-size:14px;color:var(--mut)}
+nav.links a{position:relative}
+nav.links a::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .4s}
+nav.links a:hover{color:var(--ink)}
+nav.links a:hover::after{transform:scaleX(1);transform-origin:left}
+.hr{display:flex;align-items:center;gap:12px}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px}
+.lang button{padding:5px 11px;font-size:12px;font-weight:600;border-radius:99px;color:var(--mut);transition:.3s}
+.lang button.on{background:var(--ink);color:#000}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:99px;background:var(--ink);color:#000;font-weight:600;font-size:14px;white-space:nowrap;will-change:transform}
+.pill.acc{background:var(--accb);color:#fff}
+.pill.ghost{background:transparent;color:var(--ink);border:1px solid rgba(255,255,255,.25)}
+.pill .ar{display:inline-block;transition:transform .4s}
+.pill:hover .ar{transform:translateX(4px) rotate(-45deg)}
+
+/* split text */
+[data-split] .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+[data-split] .c{display:inline-block;will-change:transform}
+[data-split]:not([data-done]){opacity:0}
+
+/* hero */
+.hero{min-height:100svh;padding:clamp(92px,12vh,130px) var(--pad) 34px;display:flex;flex-direction:column;position:relative}
+.htag{font-family:var(--disp);font-size:12px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.htag::before{content:"";width:34px;height:1px;background:var(--acc)}
+.hero-title{position:relative;z-index:0;font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(44px,8.6vw,170px);line-height:.92;letter-spacing:-.035em}
+html[lang=et] .hero-title{font-size:clamp(38px,7.6vw,150px)}
+.hero-title>span{display:block}
+.hero-title .l2{text-align:right;color:var(--bg);-webkit-text-stroke:4px var(--ink);paint-order:stroke fill}
+.hero-title .l3{color:var(--acc)}
+.hero-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-top:30px;padding-bottom:64px}
+.hero-foot .lft{max-width:min(400px,32vw)}
+.hero-foot .sub{color:#b9bfca;font-size:16px;margin-bottom:20px}
+.hero-foot .ctas{display:flex;gap:10px;flex-wrap:wrap}
+.stats{display:flex;flex-direction:column;gap:16px;text-align:right}
+.stats b{display:block;font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:-.02em;white-space:nowrap}
+.stats small{color:var(--mut);font-size:12px}
+
+/* work */
+#work{height:100vh;position:relative}
+.winner{position:absolute;inset:0;padding:120px var(--pad) 60px;display:flex;flex-direction:column;justify-content:center}
+.kicker{font-family:var(--disp);font-size:12px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--acc);margin-bottom:14px}
+.wtitle{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(34px,5vw,84px);line-height:.95;letter-spacing:-.03em;margin-bottom:38px}
+.wpanels{position:relative;height:300px;max-width:min(520px,40vw)}
+.wpanel{position:absolute;inset:0;opacity:0;transform:translateY(30px);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.wpanel.on{opacity:1;transform:none;pointer-events:auto}
+.wnum{font-family:var(--disp);font-size:14px;color:var(--mut);margin-bottom:10px}
+.wnum b{color:var(--ink)}
+.wname{font-family:var(--disp);font-weight:800;font-size:clamp(26px,3vw,46px);line-height:1.05;letter-spacing:-.02em;margin-bottom:14px}
+.wdesc{color:#b9bfca;margin-bottom:18px;max-width:420px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tags span{font-size:12px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;color:#cdd3dd}
+.wdots{display:flex;gap:8px;margin-top:8px}
+.wdots i{width:28px;height:3px;border-radius:3px;background:var(--line);transition:background .4s,width .4s}
+.wdots i.on{background:var(--acc);width:52px}
+.wshot{display:none}
+
+/* statement */
+#fly{position:relative;padding:clamp(110px,14vw,200px) 0 clamp(40px,6vw,80px)}
+.fly-inner{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 var(--pad)}
+.fly-inner h2{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(36px,7.4vw,140px);line-height:.95;letter-spacing:-.035em}
+.fly-inner h2 em{font-style:normal;color:var(--acc)}
+.fly-inner p{margin-top:26px;color:#b9bfca;max-width:520px;font-size:clamp(15px,1.4vw,18px)}
+
+/* marquee */
+.mq{position:relative;z-index:2;background:var(--accb);color:#fff;transform:rotate(-1.5deg);margin:40px -20px 40px;padding:20px 0;overflow:hidden;white-space:nowrap}
+.mq.b{background:transparent;color:var(--ink);transform:rotate(1.5deg);margin-top:-30px;-webkit-text-stroke:3px var(--ink);color:var(--bg);paint-order:stroke fill;padding:6px 0}
+.mq .track{display:inline-flex;will-change:transform}
+.mq .track span{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(28px,4.4vw,72px);letter-spacing:-.02em;padding-right:.6em}
+
+/* sections */
+.sec{position:relative;z-index:2;padding:clamp(80px,12vw,170px) var(--pad);background:var(--bg)}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:clamp(40px,6vw,80px);flex-wrap:wrap}
+.stitle{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(36px,6.4vw,120px);line-height:.92;letter-spacing:-.035em}
+.slead{color:var(--mut);max-width:360px}
+
+.rows{border-top:1px solid var(--line)}
+.row{position:relative;display:grid;grid-template-columns:90px 1fr 1fr 60px;gap:24px;align-items:center;padding:34px 0;border-bottom:1px solid var(--line);overflow:hidden;isolation:isolate}
+.row::before{content:"";position:absolute;inset:0;background:var(--accb);z-index:-1;clip-path:inset(100% 0 0 0);transition:clip-path .6s cubic-bezier(.7,0,.2,1)}
+.row:hover::before{clip-path:inset(0 0 0 0)}
+.row:hover{color:#fff}
+.row:hover p{color:rgba(255,255,255,.82)}
+.row .n{font-family:var(--disp);font-size:14px;color:var(--mut);transition:color .4s}
+.row:hover .n{color:#fff}
+.row h3{font-family:var(--disp);font-weight:800;font-size:clamp(22px,2.6vw,40px);letter-spacing:-.02em;line-height:1.05;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.row:hover h3{transform:translateX(14px)}
+.row p{color:var(--mut);transition:color .4s}
+.row .arr{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:20px;transition:.5s}
+.row:hover .arr{background:#fff;color:var(--accb);transform:rotate(-45deg);border-color:#fff}
+
+/* process (horizontal) */
+#process{padding:0;overflow:hidden;background:var(--bg2)}
+.pwrap{padding:clamp(80px,12vw,170px) 0}
+.pwrap .shead{padding:0 var(--pad)}
+.ptrack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:0 var(--pad)}
+@media (max-width:1180px){.ptrack{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pcard{min-height:340px;border:1px solid var(--line);border-radius:28px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,#121520,#0b0c10);position:relative;overflow:hidden}
+.pcard .big{font-family:var(--disp);font-weight:900;font-size:120px;line-height:.8;letter-spacing:-.06em;color:#10131b;-webkit-text-stroke:3px rgba(255,255,255,.18);paint-order:stroke fill}
+.pcard:nth-child(2) .big{-webkit-text-stroke-color:var(--acc)}
+.pcard h3{font-family:var(--disp);font-weight:800;font-size:28px;margin-bottom:10px}
+.pcard p{color:var(--mut)}
+.pcard .time{position:absolute;top:30px;right:30px;font-size:12px;padding:6px 12px;border-radius:99px;background:rgba(59,123,255,.14);color:var(--acc2);font-weight:600}
+
+/* prices */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;perspective:1200px}
+.price{border:1px solid var(--line);border-radius:28px;padding:34px;background:var(--card);display:flex;flex-direction:column}
+.price h3{font-family:var(--disp);font-weight:800;font-size:22px}
+.price .d{color:var(--mut);font-size:14px;margin-top:4px}
+.price .amt{font-family:var(--disp);font-weight:900;font-size:clamp(54px,5.4vw,88px);letter-spacing:-.05em;line-height:1;margin:28px 0 22px}
+.price .amt small{font-size:16px;letter-spacing:0;font-weight:600;color:var(--mut)}
+.price ul{list-style:none;margin-bottom:30px;flex:1}
+.price li{padding:10px 0;border-top:1px solid var(--line);font-size:15px;display:flex;gap:10px}
+.price li::before{content:"✦";color:var(--acc)}
+.price .pill{justify-content:center}
+.price.hot{background:var(--accb);color:#fff;border-color:var(--accb)}
+.price.hot .d,.price.hot .amt small{color:rgba(255,255,255,.75)}
+.price.hot li{border-color:rgba(255,255,255,.2)}
+.price.hot li::before{color:#fff}
+.price.hot .pill{background:#07080b;color:#fff}
+.badge{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:#07080b;color:var(--acc2);padding:6px 12px;border-radius:99px;margin-bottom:18px}
+.promo{margin-top:24px;border:1px dashed rgba(59,123,255,.5);border-radius:20px;padding:20px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.promo b{font-family:var(--disp);font-weight:800}
+
+/* smm */
+.sgrid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.scard{border:1px solid var(--line);border-radius:24px;padding:30px;background:var(--card);display:flex;flex-direction:column;gap:12px;min-height:300px}
+.scard .si{width:52px;height:52px;border-radius:14px;background:rgba(59,123,255,.12);color:var(--acc);display:grid;place-items:center;margin-bottom:auto}
+.scard .si svg{width:26px;height:26px}
+.scard h3{font-family:var(--disp);font-weight:800;font-size:20px;line-height:1.2;letter-spacing:-.01em;margin-top:28px}
+.scard p{color:var(--mut);font-size:15px}
+@media (max-width:1180px){.sgrid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.sgrid4{grid-template-columns:1fr}.scard{min-height:0}}
+
+/* faq */
+.faq{max-width:980px;margin-left:auto}
+.qa{border-bottom:1px solid var(--line)}
+.qa button{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:28px 0;font-family:var(--disp);font-weight:600;font-size:clamp(17px,1.8vw,24px)}
+.qa button i{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);position:relative;transition:.4s}
+.qa button i::before,.qa button i::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.5px;background:currentColor;transform:translate(-50%,-50%);transition:.4s}
+.qa button i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.qa.open button i{background:var(--accb);border-color:var(--accb);color:#fff}
+.qa.open button i::after{transform:translate(-50%,-50%) rotate(0)}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1)}
+.qa.open .ans{grid-template-rows:1fr}
+.qa .ans>div{overflow:hidden}
+.qa .ans p{color:var(--mut);padding-bottom:28px;max-width:720px}
+
+/* cta */
+.cta{position:relative;z-index:2;background:var(--accb);color:#fff;border-radius:clamp(28px,4vw,56px) clamp(28px,4vw,56px) 0 0;padding:clamp(70px,10vw,140px) var(--pad) 50px;overflow:hidden}
+.cta .kicker{color:rgba(255,255,255,.75)}
+.cta h2{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(46px,11vw,210px);line-height:.88;letter-spacing:-.05em}
+.cta h2 span{display:block}
+.cta h2 .o{color:var(--accb);-webkit-text-stroke:4px #fff;paint-order:stroke fill}
+.cta .row2{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:50px;flex-wrap:wrap}
+.cta p{max-width:380px;font-size:17px;color:rgba(255,255,255,.88)}
+.cta .btns{display:flex;gap:10px;flex-wrap:wrap}
+.cta .pill{background:#07080b;color:#fff;padding:16px 24px;font-size:15px}
+.cta .pill.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+footer{position:relative;z-index:2;background:var(--accb);color:#fff;padding:0 var(--pad) 26px;overflow:hidden}
+footer .huge{font-family:var(--disp);font-weight:900;font-size:22vw;line-height:.8;letter-spacing:-.07em;color:var(--accb);-webkit-text-stroke:4px rgba(255,255,255,.9);paint-order:stroke fill;white-space:nowrap;margin:20px 0 26px;text-align:center}
+footer .fl{display:flex;justify-content:space-between;gap:20px;font-size:13px;border-top:1px solid rgba(255,255,255,.25);padding-top:18px;flex-wrap:wrap}
+
+/* floating contact */
+.fab{position:fixed;right:20px;bottom:72px;z-index:70;display:flex;flex-direction:column;align-items:flex-end;gap:10px;opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .5s,transform .5s}
+.fab.show{opacity:1;transform:none;pointer-events:auto}
+.fab.show.away{opacity:0;transform:translateY(20px);pointer-events:none}
+.fab-btn{display:flex;align-items:center;gap:10px;background:var(--accb);color:#fff;font-weight:700;font-size:15px;padding:15px 18px 15px 20px;border-radius:99px;box-shadow:0 14px 40px rgba(29,78,216,.4);transition:transform .3s}
+.fab-btn:hover{transform:translateY(-2px)}
+.fab-btn i{width:9px;height:9px;border-radius:50%;background:#fff}
+.fab-btn em{font-style:normal;font-size:20px;line-height:1;transition:transform .4s}
+.fab.open .fab-btn em{transform:rotate(45deg)}
+.fab-menu{background:#11141b;border:1px solid var(--line);border-radius:22px;padding:10px;min-width:250px;box-shadow:0 20px 60px rgba(0,0,0,.5);transform-origin:bottom right;transform:scale(.85) translateY(10px);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.fab.open .fab-menu{transform:none;opacity:1;pointer-events:auto}
+.fab-menu small{display:block;color:var(--mut);font-size:12px;padding:6px 12px 8px}
+.fab-menu a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 14px;border-radius:14px;font-size:15px;transition:background .25s}
+.fab-menu a:hover{background:rgba(255,255,255,.06)}
+.fab-menu a span{color:var(--mut);font-size:13px}
+@media (max-width:899px){.fab{right:14px;bottom:66px}.fab-btn{font-size:14px;padding:13px 16px}}
+
+/* fallbacks */
+html.no3d #gl{display:none}
+html.no3d .wshot{display:block;width:100%;border-radius:14px;margin-top:20px;border:1px solid var(--line)}
+html.no3d .wpanels{height:auto}
+html.no3d .wpanel{position:relative;opacity:1;transform:none;margin-bottom:60px;pointer-events:auto}
+html.no3d .wdots{display:none}
+html.no3d #work{height:auto}
+html.no3d .winner{position:relative;padding-top:80px;padding-bottom:80px}
+
+/* responsive */
+@media (max-width:899px){
+  nav.links,.hr .pill{display:none}
+  .hero{padding-top:96px}
+  .hero-foot{flex-direction:column;align-items:stretch;gap:24px;margin-top:max(42vh,280px)}
+  .hero-foot .lft{max-width:none}
+  .stats{flex-direction:row;text-align:left;gap:22px}
+  .stats b{font-size:18px}
+  .winner{justify-content:flex-end;padding-bottom:40px}
+  .wtitle{margin-bottom:16px;font-size:26px}
+  .wpanels{max-width:none;height:330px}
+  .tags{margin-bottom:16px;gap:6px}
+  .tags span{font-size:11px;padding:5px 10px}
+  .wname{font-size:26px}
+  .wdesc{font-size:15px;margin-bottom:12px}
+  .row{grid-template-columns:44px 1fr 44px;gap:14px;padding:26px 0}
+  .row p{grid-column:2/3}
+  .row .arr{width:40px;height:40px;grid-row:1;grid-column:3}
+  .ptrack{grid-template-columns:1fr}
+  .pcard{min-height:280px}
+  .pcard .big{font-size:100px}
+  .pgrid{grid-template-columns:1fr}
+  .hero-title .l2{-webkit-text-stroke-width:3px}
+}
+@media (prefers-reduced-motion:reduce){[data-split]:not([data-done]){opacity:1}}
+</style>
+</head>
+<body>
+
+<div class="glow" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header id="hdr">
+  <a href="#top" class="logo" data-link><i></i>TLN Web</a>
+  <nav class="links">
+    <a href="#work" data-link data-i="n1"></a><a href="#services" data-link data-i="n2"></a><a href="#smm" data-link data-i="n5"></a><a href="#prices" data-link data-i="n3"></a><a href="#contact" data-link data-i="n4"></a>
+  </nav>
+  <div class="hr">
+    <div class="lang"><button data-l="ru" class="on">RU</button><button data-l="et">ET</button></div>
+    <a href="#contact" class="pill" data-link><span data-i="navCta"></span><span class="ar">→</span></a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="z">
+      <div class="htag" data-i="tag"></div>
+    </div>
+    <h1 class="hero-title">
+      <span class="l1" data-split data-i="h1a"></span>
+      <span class="l2" data-split data-i="h1b"></span>
+      <span class="l3" data-split data-i="h1c"></span>
+    </h1>
+    <div class="hero-foot z">
+      <div class="lft">
+        <p class="sub" data-i="sub"></p>
+        <div class="ctas">
+          <a href="#contact" class="pill acc" data-link><span data-i="cta1"></span><span class="ar">→</span></a>
+          <a href="#work" class="pill ghost" data-link><span data-i="cta2"></span></a>
+        </div>
+      </div>
+      <div class="stats">
+        <div><b>7</b><small data-i="st1"></small></div>
+        <div><b>249 €</b><small data-i="st2"></small></div>
+        <div><b>RU·ET·EN</b><small data-i="st3"></small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="winner z">
+      <div class="kicker" data-i="wTag"></div>
+      <h2 class="wtitle" data-split data-i="wTitle"></h2>
+      <div class="wpanels">
+        <article class="wpanel on">
+          <div class="wnum"><b>01</b> / 04</div>
+          <h3 class="wname" data-i="w0n"></h3>
+          <p class="wdesc" data-i="w0d"></p>
+          <div class="tags" data-tags="w0t"></div>
+          <a href="https://kolmsibulat.netlify.app/" target="_blank" rel="noopener" class="pill acc"><span data-i="openSite"></span><span class="ar">→</span></a>
+          <img class="wshot" src="assets/kolm-desk.jpg?v=3" alt="" loading="lazy">
+        </article>
+        <article class="wpanel">
+          <div class="wnum"><b>02</b> / 04</div>
+          <h3 class="wname" data-i="w1n"></h3>
+          <p class="wdesc" data-i="w1d"></p>
+          <div class="tags" data-tags="w1t"></div>
+          <a href="demo/barber.html" class="pill ghost"><span data-i="open"></span><span class="ar">→</span></a>
+          <img class="wshot" src="assets/barber-desk.jpg?v=3" alt="" loading="lazy">
+        </article>
+        <article class="wpanel">
+          <div class="wnum"><b>03</b> / 04</div>
+          <h3 class="wname" data-i="w2n"></h3>
+          <p class="wdesc" data-i="w2d"></p>
+          <div class="tags" data-tags="w2t"></div>
+          <a href="demo/cafe.html" class="pill ghost"><span data-i="open"></span><span class="ar">→</span></a>
+          <img class="wshot" src="assets/cafe-desk.jpg?v=3" alt="" loading="lazy">
+        </article>
+        <article class="wpanel">
+          <div class="wnum"><b>04</b> / 04</div>
+          <h3 class="wname" data-i="w3n"></h3>
+          <p class="wdesc" data-i="w3d"></p>
+          <div class="tags" data-tags="w3t"></div>
+          <a href="demo/detailing.html" class="pill ghost"><span data-i="open"></span><span class="ar">→</span></a>
+          <img class="wshot" src="assets/detailing-desk.jpg?v=3" alt="" loading="lazy">
+        </article>
+      </div>
+      <div class="wdots"><i class="on"></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section id="fly">
+    <div class="fly-inner z">
+      <h2 data-reveal><span data-i="f1"></span><br><em data-i="f2"></em></h2>
+      <p data-reveal data-i="f3"></p>
+    </div>
+  </section>
+
+  <div class="mq" aria-hidden="true"><div class="track" data-mq></div></div>
+
+  <section class="sec" id="services">
+    <div class="shead">
+      <div><div class="kicker" data-i="sTag"></div><h2 class="stitle" data-split data-i="sTitle"></h2></div>
+      <p class="slead" data-reveal data-i="sLead"></p>
+    </div>
+    <div class="rows">
+      <div class="row" data-reveal><span class="n">01</span><h3 data-i="s1t"></h3><p data-i="s1p"></p><span class="arr">↗</span></div>
+      <div class="row" data-reveal><span class="n">02</span><h3 data-i="s2t"></h3><p data-i="s2p"></p><span class="arr">↗</span></div>
+      <div class="row" data-reveal><span class="n">03</span><h3 data-i="s3t"></h3><p data-i="s3p"></p><span class="arr">↗</span></div>
+      <div class="row" data-reveal><span class="n">04</span><h3 data-i="s4t"></h3><p data-i="s4p"></p><span class="arr">↗</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="smm">
+    <div class="shead">
+      <div><div class="kicker" data-i="mTag"></div><h2 class="stitle" data-split data-i="mTitle"></h2></div>
+      <p class="slead" data-reveal data-i="mLead"></p>
+    </div>
+    <div class="sgrid4">
+      <div class="scard" data-reveal><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></span><h3 data-i="m1t"></h3><p data-i="m1p"></p></div>
+      <div class="scard" data-reveal><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></span><h3 data-i="m2t"></h3><p data-i="m2p"></p></div>
+      <div class="scard" data-reveal><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><h3 data-i="m3t"></h3><p data-i="m3p"></p></div>
+      <div class="scard" data-reveal><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V9M16 16v-7M20 16V6"/></svg></span><h3 data-i="m4t"></h3><p data-i="m4p"></p></div>
+    </div>
+    <div class="promo" data-reveal><b data-i="mPromo"></b><a href="#contact" class="pill acc" data-link><span data-i="mCta"></span><span class="ar">→</span></a></div>
+  </section>
+
+  <section class="sec" id="process">
+    <div class="pwrap">
+      <div class="shead">
+        <div><div class="kicker" data-i="pTag"></div><h2 class="stitle" data-split data-i="pTitle"></h2></div>
+        <p class="slead" data-reveal data-i="pLead"></p>
+      </div>
+      <div class="ptrack">
+        <div class="pcard"><span class="time" data-i="pr1x"></span><div class="big">01</div><div><h3 data-i="pr1t"></h3><p data-i="pr1p"></p></div></div>
+        <div class="pcard"><span class="time" data-i="pr2x"></span><div class="big">02</div><div><h3 data-i="pr2t"></h3><p data-i="pr2p"></p></div></div>
+        <div class="pcard"><span class="time" data-i="pr3x"></span><div class="big">03</div><div><h3 data-i="pr3t"></h3><p data-i="pr3p"></p></div></div>
+        <div class="pcard"><span class="time" data-i="pr4x"></span><div class="big">04</div><div><h3 data-i="pr4t"></h3><p data-i="pr4p"></p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="prices">
+    <div class="shead">
+      <div><div class="kicker" data-i="cTag"></div><h2 class="stitle" data-split data-i="cTitle"></h2></div>
+      <p class="slead" data-reveal data-i="cLead"></p>
+    </div>
+    <div class="pgrid">
+      <div class="price" data-reveal>
+        <h3 data-i="p1t"></h3><div class="d" data-i="p1d"></div>
+        <div class="amt">249 €</div>
+        <ul><li data-i="p1a"></li><li data-i="p1b"></li><li data-i="p1c"></li><li data-i="p1e"></li></ul>
+        <a href="#contact" class="pill ghost" data-link data-i="choose"></a>
+      </div>
+      <div class="price hot" data-reveal>
+        <span class="badge" data-i="pop"></span>
+        <h3 data-i="p2t"></h3><div class="d" data-i="p2d"></div>
+        <div class="amt">490 €</div>
+        <ul><li data-i="p2a"></li><li data-i="p2b"></li><li data-i="p2c"></li><li data-i="p2e"></li></ul>
+        <a href="#contact" class="pill" data-link data-i="choose"></a>
+      </div>
+      <div class="price" data-reveal>
+        <h3 data-i="p3t"></h3><div class="d" data-i="p3d"></div>
+        <div class="amt">19 € <small data-i="mo"></small></div>
+        <ul><li data-i="p3a"></li><li data-i="p3b"></li><li data-i="p3c"></li></ul>
+        <a href="#contact" class="pill ghost" data-link data-i="choose"></a>
+      </div>
+    </div>
+    <div class="promo" data-reveal><b data-i="promoA"></b><span data-i="promoB"></span></div>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="shead">
+      <div><div class="kicker">FAQ</div><h2 class="stitle" data-split data-i="qTitle"></h2></div>
+    </div>
+    <div class="faq">
+      <div class="qa" data-reveal><button><span data-i="q1"></span><i></i></button><div class="ans"><div><p data-i="a1"></p></div></div></div>
+      <div class="qa" data-reveal><button><span data-i="q2"></span><i></i></button><div class="ans"><div><p data-i="a2"></p></div></div></div>
+      <div class="qa" data-reveal><button><span data-i="q3"></span><i></i></button><div class="ans"><div><p data-i="a3"></p></div></div></div>
+      <div class="qa" data-reveal><button><span data-i="q4"></span><i></i></button><div class="ans"><div><p data-i="a4"></p></div></div></div>
+    </div>
+  </section>
+
+  <section class="cta" id="contact">
+    <div class="kicker" data-i="ctaTag"></div>
+    <h2><span data-split data-i="ctaA"></span><span class="o" data-split data-i="ctaB"></span></h2>
+    <div class="row2">
+      <p data-i="ctaP"></p>
+      <div class="btns">
+        <a class="pill" href="https://wa.me/37256220747" target="_blank" rel="noopener">WhatsApp <span class="ar">→</span></a>
+        <a class="pill ghost" href="tel:+37256220747">+372 5622 0747</a>
+        <a class="pill ghost" href="mailto:matveyshepel77@gmail.com">Email</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="huge">TLN WEB</div>
+  <div class="fl"><span data-i="foot"></span><a href="#top" data-link data-i="back"></a></div>
+</footer>
+
+<div class="fab" id="fab">
+  <div class="fab-menu">
+    <small data-i="fabT"></small>
+    <a href="https://wa.me/37256220747" target="_blank" rel="noopener"><b>WhatsApp</b><span>→</span></a>
+    <a href="tel:+37256220747"><b data-i="fabCall"></b><span>+372 5622 0747</span></a>
+    <a href="mailto:matveyshepel77@gmail.com"><b>Email</b><span>→</span></a>
+  </div>
+  <button class="fab-btn" type="button" aria-expanded="false"><i></i><span data-i="fab"></span><em>+</em></button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+
+<script>
+/* ---------- texts ---------- */
+const T={
+ru:{
+n1:"Работы",n2:"Услуги",n5:"SMM",n3:"Цены",n4:"Контакты",navCta:"Обсудить проект",
+tag:"Веб-студия и SMM · Таллинн",h1a:"Сайты,",h1b:"которые",h1c:"продают",
+sub:"Делаем быстрые и продающие сайты, ведём Instagram и запускаем рекламу для кафе, салонов, мастеров и сервисов. Сайт — за 7 дней.",
+cta1:"Обсудить проект",cta2:"Смотреть работы",st1:"дней до запуска",st2:"стартовая цена",st3:"языки сайта",scroll:"Листайте",
+wTag:"Избранные работы",wTitle:"Наши работы",open:"Открыть демо",openSite:"Открыть сайт",
+w0n:"Ресторан Kolm Sibulat",w0d:"Реальный проект: сайт ресторана на трёх языках — меню, вина, бронь и своя админка, где владельцы сами меняют блюда и цены.",w0t:"Реальный клиент|Меню и вина|Админ-панель|ET / RU / EN",
+w1n:"Барбершоп HABE",w1d:"Тёмный «редакционный» стиль, прайс с фото при наведении, мастера и онлайн-запись за минуту.",w1t:"Онлайн-запись|Прайс|Мастера|RU / ET",
+w2n:"Кофейня Hommik",w2d:"Минималистичный современный дизайн: меню с вкладками, статус «открыто сейчас», отзывы и маршрут.",w2t:"Меню|Отзывы|Карта|RU / ET",
+w3n:"Детейлинг GLOSS",w3d:"Тёмный «автомобильный» стиль, сравнение до/после и калькулятор — клиент сразу видит цену.",w3t:"До / после|Калькулятор|Пакеты|RU / ET",
+f1:"От идеи до запуска —",f2:"7 дней.",f3:"Без шаблонов, конструкторов и переплат. Макет вы увидите уже через 2 дня.",
+mq:"Сайт за 7 дней|Instagram и реклама|От 249 €|Таллинн|RU · ET · EN",
+sTag:"Что вы получаете",sTitle:"Всё для роста",sLead:"Каждый сайт делаем с нуля под ваш бизнес — чтобы клиенты находили вас и сразу писали.",
+s1t:"Дизайн, который запоминают",s1p:"Современный стиль без шаблонов. Вы выглядите дороже конкурентов.",
+s2t:"Идеально на телефоне",s2p:"80% клиентов заходят с мобильного — всё работает быстро на любом экране.",
+s3t:"Видно в Google",s3p:"Базовое SEO и Google Maps, чтобы вас находили по запросам в Таллинне.",
+s4t:"На трёх языках",s4p:"Эстонский, русский и английский — для всех ваших клиентов.",
+mTag:"SMM и реклама",mTitle:"Instagram и реклама",mLead:"Сайт — только начало. Ведём ваш Instagram и запускаем рекламу, чтобы новые клиенты приходили каждый день.",
+m1t:"Ведение Instagram",m1p:"Контент-план, посты, Reels и сторис, оформление профиля. Аккаунт живёт, даже когда вам некогда.",
+m2t:"Реклама в Instagram и Facebook",m2p:"Настраиваем таргет в Meta Ads: нужная аудитория в Таллинне, понятный бюджет, заявки в WhatsApp и Direct.",
+m3t:"Google Карты и реклама в Google",m3p:"Оформляем профиль в Google Business и запускаем Google Ads — вас находят, когда ищут прямо сейчас.",
+m4t:"Отчёт каждый месяц",m4p:"Охваты, заявки и стоимость клиента — простыми словами. Вы видите, за что платите.",
+mPromo:"Сайт + Instagram + реклама — всё в одних руках",mCta:"Обсудить SMM",
+pTag:"Как мы работаем",pTitle:"4 шага",pLead:"Прозрачно и быстро: вы всегда знаете, что происходит с вашим сайтом.",
+pr1x:"15 минут",pr1t:"Созвон",pr1p:"Узнаём о вашем бизнесе, клиентах и задачах.",
+pr2x:"2 дня",pr2t:"Дизайн",pr2p:"Показываем макет. Правки — бесплатно, пока не понравится.",
+pr3x:"3–4 дня",pr3t:"Разработка",pr3p:"Собираем сайт, наполняем текстами и фото, настраиваем заявки.",
+pr4x:"1 день",pr4t:"Запуск",pr4p:"Подключаем домен и Google. Сайт работает и приводит клиентов.",
+cTag:"Цены",cTitle:"Честные цены",cLead:"Фиксированная стоимость. Никаких скрытых платежей.",
+p1t:"Старт",p1d:"Одностраничный сайт-визитка",p1a:"До 5 блоков",p1b:"Адаптив под телефон",p1c:"Кнопки WhatsApp и звонок",p1e:"Готово за 5 дней",
+pop:"Популярный",p2t:"Бизнес",p2d:"Полноценный сайт компании",p2a:"До 5 страниц",p2b:"2 языка",p2c:"Онлайн-запись или заявки",p2e:"SEO + Google Maps",
+p3t:"Поддержка",mo:"/ мес",p3d:"Следим за сайтом вместо вас",p3a:"Хостинг и домен",p3b:"Правки текста и фото",p3c:"Помощь в течение 24 часов",
+choose:"Выбрать",promoA:"−30% первым 5 клиентам",promoB:"в обмен на честный отзыв",
+qTitle:"Вопросы",
+q1:"Сколько времени занимает разработка?",a1:"Сайт-визитка — 5 дней, сайт на несколько страниц — 7–10 дней после получения текстов и фото.",
+q2:"Нужно ли мне что-то готовить?",a2:"Логотип и фото, если есть. Тексты можем написать сами.",
+q3:"Смогу ли я сам менять информацию?",a3:"Да, или просто напишите нам — с тарифом «Поддержка» правки делаем бесплатно.",
+q4:"Как происходит оплата?",a4:"50% перед началом работы, 50% после запуска. Выставляем официальный счёт.",
+ctaTag:"Контакты",ctaA:"Запустим",ctaB:"ваш сайт?",ctaP:"Напишите нам — ответим в течение часа и бесплатно проконсультируем.",
+foot:"© 2026 TLN Web · Таллинн, Эстония",back:"Наверх ↑",fab:"Связаться с нами",fabCall:"Позвонить",fabT:"Ответим в течение часа"
+},
+et:{
+n1:"Tööd",n2:"Teenused",n5:"SMM",n3:"Hinnad",n4:"Kontakt",navCta:"Arutame projekti",
+tag:"Veebistuudio ja SMM · Tallinn",h1a:"Kodulehed,",h1b:"mis",h1c:"müüvad",
+sub:"Teeme kiireid ja müüvaid kodulehti, haldame Instagrami ja käivitame reklaami kohvikutele, salongidele, meistritele ja teenindusettevõtetele. Koduleht — 7 päevaga.",
+cta1:"Arutame projekti",cta2:"Vaata töid",st1:"päeva käivituseni",st2:"alghind",st3:"lehe keeled",scroll:"Keri",
+wTag:"Valitud tööd",wTitle:"Meie tööd",open:"Ava demo",openSite:"Ava leht",
+w0n:"Restoran Kolm Sibulat",w0d:"Päris projekt: restorani koduleht kolmes keeles — menüü, veinid, broneering ja oma haldusliides, kus omanikud ise roogi ja hindu muudavad.",w0t:"Päris klient|Menüü ja veinid|Haldusliides|ET / RU / EN",
+w1n:"Barbershop HABE",w1d:"Tume ajakirjastiil, hinnakiri piltidega, meistrid ja online-broneerimine minutiga.",w1t:"Broneerimine|Hinnakiri|Meistrid|RU / ET",
+w2n:"Kohvik Hommik",w2d:"Minimalistlik kaasaegne disain: menüü vahekaartidega, staatus «praegu avatud», arvustused ja teekond.",w2t:"Menüü|Arvustused|Kaart|RU / ET",
+w3n:"Detailing GLOSS",w3d:"Tume autostiil, enne/pärast võrdlus ja kalkulaator — klient näeb kohe hinda.",w3t:"Enne / pärast|Kalkulaator|Paketid|RU / ET",
+f1:"Ideest käivituseni —",f2:"7 päeva.",f3:"Ilma mallide, konstruktorite ja ülemaksmiseta. Kavandit näete juba 2 päeva pärast.",
+mq:"Koduleht 7 päevaga|Instagram ja reklaam|Alates 249 €|Tallinn|RU · ET · EN",
+sTag:"Mida te saate",sTitle:"Kõik kasvuks",sLead:"Iga lehe teeme nullist teie ärile — et kliendid teid leiaksid ja kohe kirjutaksid.",
+s1t:"Disain, mis jääb meelde",s1p:"Kaasaegne stiil ilma mallideta. Näete välja kallim kui konkurendid.",
+s2t:"Ideaalne telefonis",s2p:"80% klientidest tuleb mobiilist — kõik töötab kiirelt igal ekraanil.",
+s3t:"Nähtav Google'is",s3p:"SEO põhiseadistus ja Google Maps, et teid Tallinnas leitaks.",
+s4t:"Kolmes keeles",s4p:"Eesti, vene ja inglise — kõigile teie klientidele.",
+mTag:"SMM ja reklaam",mTitle:"Instagram ja reklaam",mLead:"Koduleht on alles algus. Haldame teie Instagrami ja käivitame reklaami, et uued kliendid tuleksid iga päev.",
+m1t:"Instagrami haldus",m1p:"Sisuplaan, postitused, Reels ja lood, profiili kujundus. Konto elab ka siis, kui teil pole aega.",
+m2t:"Reklaam Instagramis ja Facebookis",m2p:"Seadistame Meta Ads sihtimise: õige publik Tallinnas, selge eelarve, päringud WhatsAppi ja Directi.",
+m3t:"Google Maps ja Google'i reklaam",m3p:"Kujundame Google Businessi profiili ja käivitame Google Adsi — teid leitakse, kui otsitakse just praegu.",
+m4t:"Aruanne iga kuu",m4p:"Katvus, päringud ja kliendi hind — lihtsate sõnadega. Näete, mille eest maksate.",
+mPromo:"Koduleht + Instagram + reklaam — kõik ühest kohast",mCta:"Arutame SMM-i",
+pTag:"Kuidas me töötame",pTitle:"4 sammu",pLead:"Läbipaistev ja kiire: teate alati, mis teie lehega toimub.",
+pr1x:"15 minutit",pr1t:"Kõne",pr1p:"Tutvume teie äri, klientide ja eesmärkidega.",
+pr2x:"2 päeva",pr2t:"Disain",pr2p:"Näitame kavandit. Muudatused tasuta, kuni meeldib.",
+pr3x:"3–4 päeva",pr3t:"Arendus",pr3p:"Ehitame lehe, lisame tekstid ja pildid, seadistame päringud.",
+pr4x:"1 päev",pr4t:"Käivitus",pr4p:"Ühendame domeeni ja Google'i. Leht töötab ja toob kliente.",
+cTag:"Hinnad",cTitle:"Ausad hinnad",cLead:"Fikseeritud hind. Varjatud tasusid pole.",
+p1t:"Start",p1d:"Üheleheline visiitkaardi leht",p1a:"Kuni 5 plokki",p1b:"Mobiilisõbralik",p1c:"WhatsApp ja helista nupud",p1e:"Valmis 5 päevaga",
+pop:"Populaarne",p2t:"Äri",p2d:"Täisväärtuslik ettevõtte leht",p2a:"Kuni 5 lehte",p2b:"2 keelt",p2c:"Broneerimine või päringud",p2e:"SEO + Google Maps",
+p3t:"Hooldus",mo:"/ kuu",p3d:"Hoolitseme lehe eest teie eest",p3a:"Majutus ja domeen",p3b:"Teksti- ja pildimuudatused",p3c:"Abi 24 tunni jooksul",
+choose:"Vali",promoA:"−30% esimesele 5 kliendile",promoB:"vastutasuks ausa tagasiside eest",
+qTitle:"Küsimused",
+q1:"Kui kaua arendus aega võtab?",a1:"Visiitkaardi leht — 5 päeva, mitmeleheline — 7–10 päeva pärast tekstide ja piltide saamist.",
+q2:"Kas pean midagi ette valmistama?",a2:"Logo ja pildid, kui on olemas. Tekstid võime ise kirjutada.",
+q3:"Kas saan ise infot muuta?",a3:"Jah, või kirjutage meile — hoolduspaketiga teeme muudatused tasuta.",
+q4:"Kuidas toimub maksmine?",a4:"50% enne töö algust, 50% pärast käivitamist. Esitame ametliku arve.",
+ctaTag:"Kontakt",ctaA:"Käivitame",ctaB:"teie lehe?",ctaP:"Kirjutage meile — vastame tunni jooksul ja konsulteerime tasuta.",
+foot:"© 2026 TLN Web · Tallinn, Eesti",back:"Üles ↑",fab:"Võta ühendust",fabCall:"Helista",fabT:"Vastame tunni jooksul"
+}};
+
+/* ---------- shared 3D state (rendered by the module below) ---------- */
+const S=window.S={px:0,py:-1,pz:0,rx:.14,ry:.9,rz:0,sc:1,lid:1.5,phone:0,mix:0,fly:0,op:1,on:0};
+const root=document.documentElement;
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let lang="ru", introDone=false, H={};
+
+/* ---------- split text ---------- */
+function split(el){}
+function revealSplit(el,delay){
+  if(el.dataset.done) return;
+  el.dataset.done=1;
+  if(reduced) return;
+  gsap.fromTo(el,{y:24,opacity:0},{y:0,opacity:1,duration:.8,ease:"power3.out",delay:delay||0});
+}
+
+/* ---------- language ---------- */
+function setLang(l){
+  lang=l; root.lang=l;
+  document.querySelectorAll("[data-i]").forEach(e=>{const v=T[l][e.dataset.i]; if(v!==undefined) e.textContent=v;});
+  document.querySelectorAll("[data-split]").forEach(split);
+  document.querySelectorAll("[data-tags]").forEach(e=>{e.innerHTML=T[l][e.dataset.tags].split("|").map(t=>"<span>"+t+"</span>").join("")});
+  document.querySelectorAll("[data-mq]").forEach(e=>{const s=T[l].mq.split("|").map(t=>"<span>"+t+" ✦</span>").join(""); e.innerHTML=s+s+s+s; e._x=0;});
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
+  try{localStorage.setItem("tln-lang",l)}catch(e){}
+  if(window.ScrollTrigger) ScrollTrigger.refresh();
+}
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.l)));
+let saved="ru"; try{saved=localStorage.getItem("tln-lang")||(navigator.language.startsWith("et")?"et":"ru")}catch(e){}
+setLang(saved);
+
+/* ---------- smooth scroll ---------- */
+gsap.registerPlugin(ScrollTrigger);
+let lenis=null;
+if(!reduced && typeof Lenis!=="undefined"){
+  lenis=new Lenis({lerp:.09,smoothWheel:true});
+  lenis.on("scroll",ScrollTrigger.update);
+  gsap.ticker.add(t=>lenis.raf(t*1000));
+  gsap.ticker.lagSmoothing(0);
+}
+document.querySelectorAll("[data-link]").forEach(a=>a.addEventListener("click",e=>{
+  const id=a.getAttribute("href"); if(!id||id[0]!=="#") return;
+  const t=id==="#top"?0:document.querySelector(id); if(t===null) return;
+  e.preventDefault();
+  if(lenis) lenis.scrollTo(t,{duration:1.6}); else (t===0?window:t).scrollTo?(t===0?scrollTo({top:0,behavior:"smooth"}):t.scrollIntoView({behavior:"smooth"})):0;
+}));
+
+/* ---------- header hide / solid ---------- */
+const hdr=document.getElementById("hdr"); let lastY=0;
+function onScrollHdr(y){
+  hdr.classList.toggle("solid",y>40);
+  hdr.classList.toggle("hide",introDone && y>lastY+2 && y>300);
+  if(y<lastY-2) hdr.classList.remove("hide");
+  lastY=y;
+}
+if(lenis) lenis.on("scroll",e=>onScrollHdr(e.scroll)); else addEventListener("scroll",()=>onScrollHdr(scrollY),{passive:true});
+
+/* ---------- scroll scenes ---------- */
+const panels=[...document.querySelectorAll(".wpanel")], dots=[...document.querySelectorAll(".wdots i")];
+let curPanel=0;
+function setPanel(i){ if(i===curPanel) return; curPanel=i; panels.forEach((p,k)=>p.classList.toggle("on",k===i)); dots.forEach((d,k)=>d.classList.toggle("on",k===i)); }
+
+/* one driver computes the 3D state from scroll position, so scenes never fight each other */
+const isDesk=()=>innerWidth>=900;
+const states=()=>isDesk()
+  ? {H:{px:0,py:-1.42,rx:.18,ry:-.35,sc:.95}, W:{px:1.65,py:-.2,rx:.06,ry:-.6,sc:.95}, F:{px:0,py:-.27,rx:0,ry:0,sc:1}}
+  : {H:{px:0,py:-.25,rx:.16,ry:-.3,sc:.56}, W:{px:.12,py:1.48,rx:.1,ry:-.25,sc:.5}, F:{px:0,py:-.15,rx:0,ry:0,sc:.56}};
+H=states().H;
+const stWork=ScrollTrigger.create({trigger:"#work",start:"top top",end:"+=360%",pin:true});
+const cl=v=>v<0?0:v>1?1:v, lerp=(a,b,t)=>a+(b-a)*t;
+const ioc=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2, sio=t=>-(Math.cos(Math.PI*t)-1)/2;
+const bko=t=>{const c1=1.6,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2);};
+function drive(){
+  if(!introDone || root.classList.contains("no3d")) return;
+  const y=lenis?lenis.animatedScroll:scrollY, vh=innerHeight, {H:h,W:w}=states();
+  const p1=ioc(cl((y-(stWork.start-vh))/vh));
+  const p2=cl((y-stWork.start)/Math.max(1,stWork.end-stWork.start));
+  for(const k of ["px","py","rx","sc"]) S[k]=lerp(h[k],w[k],p1);
+  S.ry=lerp(h.ry,w.ry,p1)+.2*sio(p2);
+  S.lid=-.22;
+  S.phone=p2<=0?0:(p2<.14?Math.max(0,bko(p2/.14)):1);
+  S.mix=cl((p2-.18)/.16)+cl((p2-.44)/.16)+cl((p2-.7)/.16);
+  S.fly=0;
+  S.op=1-cl((y-stWork.end)/(vh*.55));
+  setPanel(Math.min(3,Math.round(S.mix)));
+}
+gsap.ticker.add(drive);
+
+addEventListener("resize",()=>{H=states().H;});
+
+/* reveals */
+document.querySelectorAll("[data-split]").forEach(el=>{
+  if(el.closest(".hero")) return;
+  ScrollTrigger.create({trigger:el,start:"top 88%",once:true,onEnter:()=>revealSplit(el)});
+});
+if(!reduced) gsap.utils.toArray("[data-reveal]").forEach(el=>{
+  gsap.from(el,{y:24,autoAlpha:0,duration:.8,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 92%",once:true}});
+});
+
+/* marquee */
+const mqs=[...document.querySelectorAll("[data-mq]")];
+if(!reduced) gsap.ticker.add(()=>{
+  mqs.forEach(m=>{
+    const half=m.scrollWidth/2;
+    m._x=(m._x||0)-.6;
+    if(half){ if(m._x<=-half) m._x+=half; if(m._x>0) m._x-=half; }
+    m.style.transform="translate3d("+m._x+"px,0,0)";
+  });
+});
+
+/* floating contact */
+const fab=document.getElementById("fab"), fabBtn=fab.querySelector(".fab-btn");
+fabBtn.addEventListener("click",e=>{e.stopPropagation(); const o=fab.classList.toggle("open"); fabBtn.setAttribute("aria-expanded",o);});
+document.addEventListener("click",e=>{if(!fab.contains(e.target)){fab.classList.remove("open"); fabBtn.setAttribute("aria-expanded","false");}});
+ScrollTrigger.create({trigger:"#contact",start:"top 80%",end:"bottom top",onToggle:s=>fab.classList.toggle("show",!s.isActive&&introDone)});
+ScrollTrigger.create({trigger:"#work",start:"top 70%",end:()=>stWork.end,onToggle:s=>fab.classList.toggle("away",s.isActive&&innerWidth<900)});
+
+/* faq */
+document.querySelectorAll(".qa button").forEach(b=>b.addEventListener("click",()=>{
+  const q=b.parentElement, open=q.classList.contains("open");
+  document.querySelectorAll(".qa.open").forEach(x=>x.classList.remove("open"));
+  if(!open) q.classList.add("open");
+  setTimeout(()=>ScrollTrigger.refresh(),550);
+}));
+
+/* ---------- intro ---------- */
+Object.assign(S,H,{ry:.9,lid:1.5,on:0});
+document.querySelectorAll(".hero [data-split]").forEach((el,i)=>revealSplit(el,.05+i*.1));
+if(!reduced) gsap.from(".htag, .hero-foot > *",{y:20,autoAlpha:0,stagger:.08,duration:.8,ease:"power3.out",delay:.2});
+const glWait=new Promise(r=>{window.__glReady=r;});
+const timeout=new Promise(r=>setTimeout(()=>r(false),4000));
+function intro(){
+  if(!window.__glOK) root.classList.add("no3d");
+  const done=()=>{introDone=true; document.getElementById("fab").classList.add("show"); ScrollTrigger.refresh();};
+  if(root.classList.contains("no3d")){done();return;}
+  gsap.timeline({onComplete:done})
+    .to(S,{...H,lid:-.22,phone:0,mix:0,fly:0,op:1,duration:reduced?.01:1.6,ease:"expo.out"})
+    .to(S,{on:1,duration:reduced?.01:.8,ease:"power2.out"},"-=1.2");
+}
+Promise.race([glWait,timeout]).then(intro);
+document.fonts && document.fonts.ready.then(()=>ScrollTrigger.refresh());
+</script>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const S=window.S, canvas=document.getElementById("gl");
+let renderer;
+try{
+  renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:"high-performance"});
+}catch(e){ window.__glOK=false; window.__glReady&&window.__glReady(false); throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight,false);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.05;
+
+const scene=new THREE.Scene();
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(new RoomEnvironment(renderer),.04).texture;
+
+const camera=new THREE.PerspectiveCamera(35,innerWidth/innerHeight,.05,100);
+const cam0=new THREE.Vector3(0,.35,9), look0=new THREE.Vector3(0,0,0);
+camera.position.copy(cam0); camera.lookAt(look0);
+
+scene.add(new THREE.AmbientLight(0xffffff,.18));
+const key=new THREE.DirectionalLight(0xffffff,1.3); key.position.set(3,5,5); scene.add(key);
+const rimO=new THREE.PointLight(0x3b7bff,60,30,2); rimO.position.set(-4.5,2,-2.5); scene.add(rimO);
+const rimP=new THREE.PointLight(0x9db9ff,38,30,2); rimP.position.set(4.5,-1,-2.5); scene.add(rimP);
+const front=new THREE.PointLight(0xe3ebff,12,20,2); front.position.set(0,1.5,4); scene.add(front);
+
+/* textures */
+const manager=new THREE.LoadingManager();
+const loader=new THREE.TextureLoader(manager);
+const maxAniso=renderer.capabilities.getMaxAnisotropy();
+const tex=n=>{const t=loader.load("assets/"+n+".jpg?v=3"); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=maxAniso; return t;};
+const desk=["kolm-desk","barber-desk","cafe-desk","detailing-desk"].map(tex);
+const mob=["kolm-mob","barber-mob","cafe-mob","detailing-mob"].map(tex);
+manager.onLoad=()=>{ window.__glOK=true; window.__glReady&&window.__glReady(true); };
+manager.onError=()=>{};
+
+function screenMat(t){
+  return new THREE.ShaderMaterial({
+    uniforms:{t0:{value:t[0]},t1:{value:t[1]},t2:{value:t[2]},t3:{value:t[3]},uMix:{value:0},uOn:{value:0},uTime:{value:0}},
+    vertexShader:"varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
+    fragmentShader:`uniform sampler2D t0,t1,t2,t3;uniform float uMix,uOn,uTime;varying vec2 vUv;
+      float wipe(float p){float y=1.-vUv.y;return smoothstep(y-.12,y+.12,p*1.24-.12);}
+      float edge(float p){float y=1.-vUv.y;return smoothstep(.12,0.,abs(y-(p*1.24-.12)))*step(.001,p)*step(p,.999);}
+      void main(){
+        vec3 a=texture2D(t0,vUv).rgb,b=texture2D(t1,vUv).rgb,c=texture2D(t2,vUv).rgb,d=texture2D(t3,vUv).rgb;
+        float q1=clamp(uMix,0.,1.),q2=clamp(uMix-1.,0.,1.),q3=clamp(uMix-2.,0.,1.);
+        vec3 col=mix(mix(mix(a,b,wipe(q1)),c,wipe(q2)),d,wipe(q3));
+        col+=vec3(.23,.48,1.)*(edge(q1)+edge(q2)+edge(q3))*.35;
+        col*=mix(.82,1.,smoothstep(1.,.25,length(vUv-.5)));
+        float on=smoothstep(0.,1.,uOn); float band=smoothstep(.0,.02,on-abs(vUv.y-.5)*2.*(1.-on*.0));
+        gl_FragColor=vec4(col*on*mix(.0,1.,band)+vec3(.02)*(1.-on),1.);
+        #include <colorspace_fragment>
+      }`,
+    toneMapped:false
+  });
+}
+
+/* materials */
+const alu=new THREE.MeshStandardMaterial({color:0x2b2b30,metalness:.85,roughness:.3});
+const dark=new THREE.MeshStandardMaterial({color:0x0b0b0c,metalness:.3,roughness:.5});
+const glass=new THREE.MeshStandardMaterial({color:0x020202,metalness:.6,roughness:.15});
+
+/* laptop */
+const pivot=new THREE.Group(); scene.add(pivot);
+const laptop=new THREE.Group(); laptop.position.set(0,-.95,.35); pivot.add(laptop);
+const base=new THREE.Mesh(new RoundedBoxGeometry(3.3,.11,2.25,4,.05),alu); base.position.y=.055; laptop.add(base);
+const deck=new THREE.Mesh(new THREE.PlaneGeometry(2.95,1.05),dark); deck.rotation.x=-Math.PI/2; deck.position.set(0,.1105,-.38); laptop.add(deck);
+const keys=new THREE.InstancedMesh(new RoundedBoxGeometry(.17,.03,.16,2,.02),new THREE.MeshStandardMaterial({color:0x151517,metalness:.2,roughness:.6}),14*5);
+{const m=new THREE.Matrix4();let i=0;for(let r=0;r<5;r++)for(let c=0;c<14;c++){m.makeTranslation(-1.33+c*.205,.118,-.8+r*.2);keys.setMatrixAt(i++,m);}}
+laptop.add(keys);
+const pad=new THREE.Mesh(new THREE.PlaneGeometry(1.15,.62),new THREE.MeshStandardMaterial({color:0x232327,metalness:.7,roughness:.25}));
+pad.rotation.x=-Math.PI/2; pad.position.set(0,.1108,.58); laptop.add(pad);
+const hinge=new THREE.Group(); hinge.position.set(0,.11,-1.1); laptop.add(hinge);
+const lid=new THREE.Mesh(new RoundedBoxGeometry(3.3,2.15,.07,4,.03),alu); lid.position.set(0,1.075,-.035); hinge.add(lid);
+const bezel=new THREE.Mesh(new THREE.PlaneGeometry(3.22,2.07),glass); bezel.position.set(0,1.075,.0015); hinge.add(bezel);
+const lapMat=screenMat(desk);
+const screen=new THREE.Mesh(new THREE.PlaneGeometry(3.04,1.9),lapMat); screen.position.set(0,1.1,.003); hinge.add(screen);
+const logo=new THREE.Mesh(new THREE.CircleGeometry(.12,32),new THREE.MeshBasicMaterial({color:0x3b7bff})); logo.position.set(0,1.075,-.0715); logo.rotation.y=Math.PI; hinge.add(logo);
+
+/* phone */
+const phone=new THREE.Group(); phone.position.set(-2.1,-.3,1); phone.rotation.set(.05,.38,-.04); pivot.add(phone);
+const pbody=new THREE.Mesh(new RoundedBoxGeometry(.82,1.7,.09,6,.09),new THREE.MeshStandardMaterial({color:0x1a1a1d,metalness:.8,roughness:.25})); phone.add(pbody);
+const pglass=new THREE.Mesh(new THREE.PlaneGeometry(.78,1.66),glass); pglass.position.z=.0455; phone.add(pglass);
+const phMat=screenMat(mob);
+const pscreen=new THREE.Mesh(new THREE.PlaneGeometry(.74,1.6),phMat); pscreen.position.z=.047; phone.add(pscreen);
+const notch=new THREE.Mesh(new THREE.PlaneGeometry(.22,.05),new THREE.MeshBasicMaterial({color:0x000000})); notch.position.set(0,.76,.048); phone.add(notch);
+
+/* particles */
+const N=600, pos=new Float32Array(N*3);
+for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*16;pos[i*3+1]=(Math.random()-.5)*10;pos[i*3+2]=(Math.random()-.5)*10-2;}
+const pg=new THREE.BufferGeometry(); pg.setAttribute("position",new THREE.BufferAttribute(pos,3));
+const dots=new THREE.Points(pg,new THREE.PointsMaterial({color:0x9db9ff,size:.02,transparent:true,opacity:.4,depthWrite:false,blending:THREE.AdditiveBlending}));
+scene.add(dots);
+
+/* loop */
+let mx=0,my=0,tmx=0,tmy=0;
+addEventListener("pointermove",e=>{tmx=e.clientX/innerWidth*2-1;tmy=e.clientY/innerHeight*2-1;},{passive:true});
+addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight,false);});
+const sp=new THREE.Vector3(), tgt=new THREE.Vector3(), look=new THREE.Vector3(), clock=new THREE.Clock();
+const glow=document.querySelector(".glow");
+function frame(){
+  requestAnimationFrame(frame);
+  const t=clock.getElapsedTime();
+  mx+=(tmx-mx)*.05; my+=(tmy-my)*.05;
+  canvas.style.opacity=S.op; glow.style.opacity=S.op;
+  if(S.op<.005) return;
+  const par=1-S.fly;
+  pivot.position.set(S.px,S.py+Math.sin(t*.8)*.04*par,S.pz);
+  pivot.rotation.set(S.rx+my*.06*par,S.ry+mx*.2*par,S.rz);
+  pivot.scale.setScalar(S.sc);
+  hinge.rotation.x=S.lid;
+  const ps=Math.max(.0001,S.phone); phone.scale.setScalar(ps); phone.visible=S.phone>.01;
+  phone.position.y=-.3+Math.sin(t*1.3)*.05;
+  lapMat.uniforms.uMix.value=phMat.uniforms.uMix.value=S.mix;
+  lapMat.uniforms.uOn.value=phMat.uniforms.uOn.value=S.on;
+  if(S.fly>0){
+    pivot.updateMatrixWorld(true); screen.getWorldPosition(sp);
+    tgt.copy(sp); tgt.z+=1.45;
+    camera.position.lerpVectors(cam0,tgt,S.fly);
+    look.lerpVectors(look0,sp,S.fly); camera.lookAt(look);
+  }else{ camera.position.copy(cam0); camera.lookAt(look0); }
+  dots.rotation.y=t*.02; dots.position.y=Math.sin(t*.2)*.2;
+  renderer.render(scene,camera);
+}
+frame();
+</script>
+</body>
+</html>

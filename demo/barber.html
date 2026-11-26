@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HABE Barbershop — Tallinn</title>
+<meta name="description" content="Демо-сайт барбершопа от студии TLN Web.">
+<meta name="theme-color" content="#0b0a09">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0a09;--bg2:#13110f;--bone:#efe7da;--mut:#9b9284;--gold:#c8a35f;--line:rgba(239,231,218,.12);--serif:"Playfair Display",Georgia,serif;--sans:"Manrope",system-ui,sans-serif;--pad:clamp(16px,4vw,60px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:hidden}
+html.lenis,html.lenis body{height:auto}
+body{background:var(--bg);color:var(--bone);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+::selection{background:var(--gold);color:#000}
+
+/* demo bar + TLN button */
+.dbar{position:relative;z-index:70;background:#000;color:#bfb6a8;font-size:12px;display:flex;justify-content:center;gap:10px;padding:7px 12px;letter-spacing:.02em}
+.dbar a{color:var(--gold);font-weight:600}
+.tln{position:fixed;left:16px;bottom:16px;z-index:80;display:flex;align-items:center;gap:10px;background:#fff;color:#111;border-radius:99px;padding:8px 8px 8px 14px;font:600 13px/1 var(--sans);box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.tln i{width:8px;height:8px;border-radius:50%;background:#ff5b14;box-shadow:0 0 0 0 rgba(255,91,20,.6);animation:pulse 2s infinite}
+.tln span b{color:#ff5b14}
+.tln a{background:#111;color:#fff;border-radius:99px;padding:9px 14px}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(255,91,20,0)}100%{box-shadow:0 0 0 0 rgba(255,91,20,0)}}
+
+/* nav */
+nav{position:absolute;top:30px;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad)}
+.logo{font-family:var(--serif);font-weight:900;font-size:26px;letter-spacing:.3em}
+.nl{display:flex;gap:28px;font-size:14px;color:#d8cfc1}
+.nl a:hover{color:var(--gold)}
+.nr{display:flex;gap:12px;align-items:center}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px}
+.lang button{background:none;border:0;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:700;color:var(--mut);cursor:pointer}
+.lang button.on{background:var(--gold);color:#000}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#120d05;padding:15px 26px;border-radius:99px;font-weight:700;font-size:14px;letter-spacing:.04em;border:0;cursor:pointer;transition:transform .3s,background .3s}
+.btn:hover{background:#d8b574;transform:translateY(-2px)}
+.btn.line{background:transparent;color:var(--bone);border:1px solid rgba(239,231,218,.35)}
+
+/* split */
+[data-split] .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+[data-split] .c{display:inline-block}
+[data-split]:not([data-done]) .c{transform:translateY(110%)}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;display:flex;align-items:flex-end;padding:0 var(--pad) clamp(40px,7vh,80px)}
+.hero .bg{position:absolute;inset:-8% 0 0;background:url("https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=2000&q=75") center/cover;transform-origin:center;will-change:transform}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,9,.55) 0%,rgba(11,10,9,.25) 40%,rgba(11,10,9,.95) 100%)}
+.hin{position:relative;z-index:2;width:100%}
+.htag{font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.htitle{font-family:var(--serif);font-weight:900;font-size:clamp(84px,22vw,380px);line-height:.78;letter-spacing:-.02em}
+.hrow{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:28px;flex-wrap:wrap}
+.hrow h1{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(24px,3vw,44px);line-height:1.1;max-width:560px}
+.hcta{display:flex;gap:10px;flex-wrap:wrap}
+
+/* marquee */
+.mq{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:22px 0}
+.mq .tr{display:inline-flex;will-change:transform}
+.mq span{font-family:var(--serif);font-style:italic;font-size:clamp(28px,4vw,56px);padding-right:.5em;color:var(--bone)}
+.mq span:nth-child(even){color:var(--gold);font-style:normal}
+
+section{padding:clamp(80px,11vw,160px) var(--pad);position:relative}
+.kick{font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.kick::before{content:"";width:30px;height:1px;background:var(--gold)}
+.h2{font-family:var(--serif);font-weight:700;font-size:clamp(40px,6vw,96px);line-height:.98;letter-spacing:-.01em}
+.h2 em{font-weight:500;color:var(--gold)}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.pics{position:relative;height:min(78vh,700px)}
+.pics .p1{position:absolute;left:0;top:0;width:72%;height:78%;object-fit:cover;border-radius:4px}
+.pics .p2{position:absolute;right:0;bottom:0;width:52%;height:52%;object-fit:cover;border-radius:4px;border:8px solid var(--bg)}
+.about p{color:#cbc2b4;font-size:17px;margin:26px 0 40px;max-width:480px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border-top:1px solid var(--line);padding-top:26px}
+.nums b{font-family:var(--serif);font-size:clamp(34px,4vw,56px);font-weight:700;line-height:1;display:block}
+.nums small{color:var(--mut);font-size:13px}
+
+/* services */
+.svc{background:var(--bg2)}
+.svh{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:50px;flex-wrap:wrap}
+.svh p{color:var(--mut);max-width:340px}
+.list{border-top:1px solid var(--line)}
+.it{display:grid;grid-template-columns:60px 1fr auto auto;gap:24px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line);cursor:pointer;transition:padding .5s}
+.it .n{color:var(--mut);font-size:13px}
+.it h3{font-family:var(--serif);font-weight:500;font-size:clamp(26px,3.4vw,52px);line-height:1;transition:transform .6s cubic-bezier(.2,.8,.2,1),color .4s}
+.it .d{color:var(--mut);font-size:14px}
+.it .pr{font-family:var(--serif);font-size:clamp(22px,2.4vw,36px);color:var(--gold)}
+.it:hover h3{transform:translateX(18px);color:var(--gold)}
+.it img{display:none}
+.float{position:fixed;left:0;top:0;width:300px;height:380px;z-index:30;pointer-events:none;border-radius:6px;overflow:hidden;opacity:0;transform:translate(-50%,-50%) scale(.6);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.float.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.float img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
+.float img.on{opacity:1}
+
+/* masters */
+.ms{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:50px}
+.m{position:relative;overflow:hidden;border-radius:4px;aspect-ratio:3/4}
+.m img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transform:scale(1.05);transition:filter .7s,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.m:hover img{filter:grayscale(0);transform:scale(1.12)}
+.m .cap{position:absolute;left:0;right:0;bottom:0;padding:24px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.m h3{font-family:var(--serif);font-size:30px;font-weight:700}
+.m p{color:#cfc6b8;font-size:14px}
+
+/* gallery horizontal */
+.gal{padding:0;overflow:hidden}
+.gwrap{height:100vh;display:flex;align-items:center}
+.gtrack{display:flex;gap:24px;padding:0 var(--pad);align-items:center;width:max-content}
+.gtrack .t{width:min(520px,40vw);flex:none}
+.gtrack img{height:62vh;width:auto;max-width:none;object-fit:cover;border-radius:4px}
+.gtrack img:nth-child(odd){height:48vh}
+
+/* booking */
+.book{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px)}
+.book p.l{color:#cbc2b4;margin-top:24px;max-width:420px}
+form{display:grid;gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:99px;padding:10px 16px;font-size:14px;cursor:pointer;background:none;transition:.3s}
+.chip.on{background:var(--gold);border-color:var(--gold);color:#000}
+.lbl{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-top:10px}
+input,select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:16px 0;font-size:17px;outline:0;transition:border .3s}
+input:focus{border-color:var(--gold)}
+input::placeholder{color:#6f675c}
+.ok{display:none;margin-top:10px;color:var(--gold)}
+
+/* contacts */
+.ct{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;border-top:1px solid var(--line);padding-top:40px;margin-top:60px}
+.ct h4{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.ct p{font-family:var(--serif);font-size:24px}
+footer{padding:40px var(--pad) 90px;color:var(--mut);font-size:13px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line)}
+footer .big{width:100%;font-family:var(--serif);font-weight:900;font-size:24vw;line-height:.8;letter-spacing:.05em;color:transparent;-webkit-text-stroke:1px rgba(200,163,95,.5);text-align:center;margin-bottom:30px}
+
+@media (max-width:860px){
+  .nl{display:none}
+  .about,.book{grid-template-columns:1fr}
+  .pics{height:460px}
+  .it{grid-template-columns:34px 1fr auto;gap:12px}
+  .it .d{grid-column:2/4}
+  .ms{grid-template-columns:1fr}
+  .gwrap{height:auto;padding:80px 0}
+  .gtrack{flex-direction:column;width:auto}
+  .gtrack .t{width:auto}
+  .gtrack img,.gtrack img:nth-child(odd){width:100%;height:auto;aspect-ratio:4/3}
+  .ct{grid-template-columns:1fr}
+  .float{display:none}
+  .tln span{display:none}
+  .tln{left:auto;right:12px;bottom:64px}
+  .hero{padding-bottom:96px}
+}
+</style>
+</head>
+<body>
+<div class="dbar"><span data-i="bar"></span><a href="../index.html" data-i="back"></a></div>
+<div class="tln"><i></i><span data-i="tln"></span><a href="https://wa.me/37256220747?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%BA%D0%B0%D0%BA%20%D0%B4%D0%B5%D0%BC%D0%BE%20%D0%B1%D0%B0%D1%80%D0%B1%D0%B5%D1%80%D1%88%D0%BE%D0%BF%D0%B0" target="_blank" rel="noopener" data-i="tlnBtn"></a></div>
+
+<nav>
+  <a href="#" class="logo">HABE</a>
+  <div class="nl"><a href="#about" data-i="n1"></a><a href="#services" data-i="n2"></a><a href="#masters" data-i="n3"></a><a href="#book" data-i="n4"></a></div>
+  <div class="nr"><div class="lang"><button data-l="ru" class="on">RU</button><button data-l="et">ET</button></div></div>
+</nav>
+
+<header class="hero">
+  <div class="bg"></div>
+  <div class="hin">
+    <div class="htag" data-i="tag"></div>
+    <div class="htitle" data-split>HABE</div>
+    <div class="hrow">
+      <h1 data-split data-i="h1"></h1>
+      <div class="hcta"><a href="#book" class="btn" data-i="cta"></a><a href="#services" class="btn line" data-i="cta2"></a></div>
+    </div>
+  </div>
+</header>
+
+<div class="mq"><div class="tr" data-mq></div></div>
+
+<section id="about" class="about">
+  <div class="pics">
+    <img class="p1" data-speed="-.08" src="https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5?auto=format&fit=crop&w=1100&q=75" alt="">
+    <img class="p2" data-speed=".1" src="https://images.unsplash.com/photo-1532710093739-9470acff878f?auto=format&fit=crop&w=800&q=75" alt="">
+  </div>
+  <div>
+    <div class="kick" data-i="aK"></div>
+    <h2 class="h2" data-split data-i="aT"></h2>
+    <p data-reveal data-i="aP"></p>
+    <div class="nums" data-reveal>
+      <div><b data-count="8">0</b><small data-i="s1"></small></div>
+      <div><b data-count="12000" data-suf="+">0</b><small data-i="s2"></small></div>
+      <div><b data-count="4.9" data-dec="1">0</b><small data-i="s3"></small></div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="svc">
+  <div class="svh">
+    <div><div class="kick" data-i="sK"></div><h2 class="h2" data-split data-i="sT"></h2></div>
+    <p data-reveal data-i="sP"></p>
+  </div>
+  <div class="list">
+    <div class="it" data-img="0" data-reveal><span class="n">01</span><div><h3 data-i="v1"></h3><div class="d" data-i="v1d"></div></div><span></span><span class="pr">25 €</span></div>
+    <div class="it" data-img="1" data-reveal><span class="n">02</span><div><h3 data-i="v2"></h3><div class="d" data-i="v2d"></div></div><span></span><span class="pr">15 €</span></div>
+    <div class="it" data-img="2" data-reveal><span class="n">03</span><div><h3 data-i="v3"></h3><div class="d" data-i="v3d"></div></div><span></span><span class="pr">35 €</span></div>
+    <div class="it" data-img="3" data-reveal><span class="n">04</span><div><h3 data-i="v4"></h3><div class="d" data-i="v4d"></div></div><span></span><span class="pr">30 €</span></div>
+    <div class="it" data-img="0" data-reveal><span class="n">05</span><div><h3 data-i="v5"></h3><div class="d" data-i="v5d"></div></div><span></span><span class="pr">18 €</span></div>
+  </div>
+</section>
+<div class="float" aria-hidden="true">
+  <img src="https://images.unsplash.com/photo-1493256338651-d82f7acb2b38?auto=format&fit=crop&w=600&q=70" alt="">
+  <img src="https://images.unsplash.com/photo-1705976062088-5433328c2dcd?auto=format&fit=crop&w=600&q=70" alt="">
+  <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=600&q=70" alt="">
+  <img src="https://images.unsplash.com/photo-1532710093739-9470acff878f?auto=format&fit=crop&w=600&q=70" alt="">
+</div>
+
+<section id="masters">
+  <div class="kick" data-i="mK"></div>
+  <h2 class="h2" data-split data-i="mT"></h2>
+  <div class="ms">
+    <div class="m" data-reveal><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=70" alt=""><div class="cap"><h3>Markus</h3><p data-i="m1"></p></div></div>
+    <div class="m" data-reveal><img src="https://images.unsplash.com/photo-1705976062088-5433328c2dcd?auto=format&fit=crop&w=800&q=70" alt=""><div class="cap"><h3>Artur</h3><p data-i="m2"></p></div></div>
+    <div class="m" data-reveal><img src="https://images.unsplash.com/photo-1493256338651-d82f7acb2b38?auto=format&fit=crop&w=800&q=70" alt=""><div class="cap"><h3>Kevin</h3><p data-i="m3"></p></div></div>
+  </div>
+</section>
+
+<section class="gal" id="gallery">
+  <div class="gwrap"><div class="gtrack">
+    <div class="t"><div class="kick" data-i="gK"></div><h2 class="h2" data-split data-i="gT"></h2></div>
+    <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=70" alt="">
+    <img src="https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5?auto=format&fit=crop&w=900&q=70" alt="">
+    <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=900&q=70" alt="">
+    <img src="https://images.unsplash.com/photo-1532710093739-9470acff878f?auto=format&fit=crop&w=900&q=70" alt="">
+    <img src="https://images.unsplash.com/photo-1596362601603-b74f6ef166e4?auto=format&fit=crop&w=900&q=70" alt="">
+  </div></div>
+</section>
+
+<section id="book" class="svc">
+  <div class="book">
+    <div>
+      <div class="kick" data-i="bK"></div>
+      <h2 class="h2" data-split data-i="bT"></h2>
+      <p class="l" data-reveal data-i="bP"></p>
+    </div>
+    <form data-reveal onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block';this.reset()">
+      <div class="lbl" data-i="fS"></div>
+      <div class="chips" data-chips>
+        <button type="button" class="chip on" data-i="v1"></button><button type="button" class="chip" data-i="v2"></button><button type="button" class="chip" data-i="v3"></button><button type="button" class="chip" data-i="v4"></button>
+      </div>
+      <div class="lbl" data-i="fM"></div>
+      <div class="chips" data-chips><button type="button" class="chip on" data-i="any"></button><button type="button" class="chip">Markus</button><button type="button" class="chip">Artur</button><button type="button" class="chip">Kevin</button></div>
+      <input required data-ph="fN">
+      <input required type="tel" data-ph="fT">
+      <input required type="datetime-local">
+      <button class="btn" style="justify-content:center;margin-top:10px" data-i="fB"></button>
+      <p class="ok" data-i="ok"></p>
+    </form>
+  </div>
+  <div class="ct">
+    <div><h4 data-i="c1"></h4><p>Näidise 1, Tallinn</p></div>
+    <div><h4 data-i="c2"></h4><p data-i="c2v"></p></div>
+    <div><h4 data-i="c3"></h4><p>+372 5000 0000</p></div>
+  </div>
+</section>
+
+<footer><div class="big">HABE</div><span data-i="foot"></span><span>Design: TLN Web</span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const T={ru:{bar:"Демо-сайт от студии TLN Web · компания вымышленная",back:"← на сайт студии",tln:"Хотите такой сайт? Сделаем за 7 дней",tlnBtn:"Связаться",
+n1:"О нас",n2:"Услуги",n3:"Мастера",n4:"Запись",tag:"Барбершоп · Таллинн · с 2018",h1:"Стрижка, после которой хочется в зеркало",cta:"Записаться",cta2:"Цены",
+mq:"Fade|Классика|Борода|Королевское бритьё|Камуфляж седины|Укладка",
+aK:"О нас",aT:"Мужской клуб в сердце Старого города",aP:"Мы не просто стрижём. Тёплый свет, хороший кофе, разговор по душам и мастер, который знает, как вы любите. Приходите на 45 минут — уходите другим человеком.",
+s1:"лет в Таллинне",s2:"довольных клиентов",s3:"рейтинг в Google",
+sK:"Услуги и цены",sT:"Прайс <em>без сюрпризов</em>",sP:"Цена фиксированная. Мытьё, укладка и кофе входят в каждую услугу.",
+v1:"Мужская стрижка",v1d:"Мытьё, стрижка, укладка · 45 мин",v2:"Борода",v2d:"Моделирование и уход · 25 мин",v3:"Стрижка + борода",v3d:"Полный комплекс · 70 мин",v4:"Королевское бритьё",v4d:"Опасная бритва, горячее полотенце · 40 мин",v5:"Детская стрижка",v5d:"До 12 лет · 30 мин",
+mK:"Команда",mT:"Мастера, к которым <em>возвращаются</em>",m1:"8 лет опыта · классика и fade",m2:"Борода и бритьё",m3:"Современные стрижки",
+gK:"Галерея",gT:"Наша <em>атмосфера</em>",
+bK:"Онлайн-запись",bT:"Запишитесь <em>за минуту</em>",bP:"Выберите услугу и мастера — мы подтвердим запись в WhatsApp в течение 15 минут.",
+fS:"Услуга",fM:"Мастер",any:"Любой",fN:"Ваше имя",fT:"Телефон",fB:"Записаться",ok:"Спасибо! Это демо — на настоящем сайте заявка сразу придёт мастеру.",
+c1:"Адрес",c2:"Часы",c2v:"Пн–Сб 10–20",c3:"Телефон",foot:"© 2026 HABE Barbershop — вымышленная компания, демо-сайт"},
+et:{bar:"TLN Web stuudio demoleht · ettevõte on väljamõeldud",back:"← stuudio lehele",tln:"Tahate sellist lehte? Teeme 7 päevaga",tlnBtn:"Võta ühendust",
+n1:"Meist",n2:"Teenused",n3:"Meistrid",n4:"Broneeri",tag:"Barbershop · Tallinn · alates 2018",h1:"Lõikus, pärast mida tahad peeglisse vaadata",cta:"Broneeri aeg",cta2:"Hinnad",
+mq:"Fade|Klassika|Habe|Kuninglik raseerimine|Hallide peitmine|Soeng",
+aK:"Meist",aT:"Meesteklubi Vanalinna südames",aP:"Me ei ainult lõika. Soe valgus, hea kohv, siiras jutt ja meister, kes teab, kuidas teile meeldib. Tulge 45 minutiks — lahkuge uue inimesena.",
+s1:"aastat Tallinnas",s2:"rahulolevat klienti",s3:"hinne Google'is",
+sK:"Teenused ja hinnad",sT:"Hinnakiri <em>ilma üllatusteta</em>",sP:"Hind on fikseeritud. Pesu, soeng ja kohv kuuluvad iga teenuse juurde.",
+v1:"Meeste juukselõikus",v1d:"Pesu, lõikus, soeng · 45 min",v2:"Habe",v2d:"Kujundamine ja hooldus · 25 min",v3:"Lõikus + habe",v3d:"Täiskomplekt · 70 min",v4:"Kuninglik raseerimine",v4d:"Habemenuga, kuum rätik · 40 min",v5:"Laste lõikus",v5d:"Kuni 12 a · 30 min",
+mK:"Meeskond",mT:"Meistrid, kelle juurde <em>tullakse tagasi</em>",m1:"8 aastat kogemust · klassika ja fade",m2:"Habe ja raseerimine",m3:"Kaasaegsed lõikused",
+gK:"Galerii",gT:"Meie <em>õhkkond</em>",
+bK:"Online-broneerimine",bT:"Broneeri <em>minutiga</em>",bP:"Valige teenus ja meister — kinnitame broneeringu WhatsAppis 15 minuti jooksul.",
+fS:"Teenus",fM:"Meister",any:"Ükskõik",fN:"Teie nimi",fT:"Telefon",fB:"Broneeri",ok:"Aitäh! See on demo — päris lehel jõuab broneering kohe meistrini.",
+c1:"Aadress",c2:"Ajad",c2v:"E–L 10–20",c3:"Telefon",foot:"© 2026 HABE Barbershop — väljamõeldud ettevõte, demoleht"}};
+const split=el=>{el.innerHTML=el.innerHTML.replace(/<em>(.*?)<\/em>/g,"\u0001$1\u0002").replace(/<[^>]+>/g,"").trim().split(/\s+/).map(w=>{let em=false;return '<span class="w">'+[...w].map(c=>{if(c==="\u0001"){em=true;return""}if(c==="\u0002"){em=false;return""}return '<span class="c"'+(em?' style="font-style:italic;font-weight:500;color:var(--gold)"':'')+'>'+c+'</span>'}).join("")+'</span>'}).join(" ")};
+function setLang(l){document.documentElement.lang=l;
+  document.querySelectorAll("[data-i]").forEach(e=>{const v=T[l][e.dataset.i];if(v!==undefined)e.innerHTML=v});
+  document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=T[l][e.dataset.ph]);
+  document.querySelectorAll("[data-split]").forEach(e=>{const em=e.innerHTML.includes("<em>");split(e);if(!em){}});
+  document.querySelectorAll("[data-mq]").forEach(e=>{const s=T[l].mq.split("|").map(t=>"<span>"+t+" ·</span>").join("");e.innerHTML=s+s+s;e._x=0});
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
+  if(window.ScrollTrigger)ScrollTrigger.refresh()}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+setLang(navigator.language.startsWith("et")?"et":"ru");
+
+gsap.registerPlugin(ScrollTrigger);
+let lenis=null;
+if(typeof Lenis!=="undefined"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){lenis=new Lenis({lerp:.09});lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const id=a.getAttribute("href");if(id.length<2)return;const t=document.querySelector(id);if(!t)return;e.preventDefault();lenis?lenis.scrollTo(t,{duration:1.5}):t.scrollIntoView({behavior:"smooth"})}));
+
+const reveal=(el,d)=>{if(el.dataset.done)return;el.dataset.done=1;gsap.fromTo(el.querySelectorAll(".c"),{y:0,yPercent:110},{yPercent:0,duration:1.2,ease:"expo.out",stagger:.03,delay:d||0})};
+reveal(document.querySelector(".htitle"),.2); reveal(document.querySelector(".hrow h1"),.6);
+gsap.from(".htag,.hcta,nav",{y:20,autoAlpha:0,duration:1,stagger:.1,delay:.5,ease:"power3.out"});
+gsap.fromTo(".hero .bg",{scale:1.25},{scale:1,duration:2.4,ease:"expo.out"});
+gsap.to(".hero .bg",{yPercent:18,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+gsap.to(".hin",{yPercent:-30,autoAlpha:0,ease:"none",scrollTrigger:{trigger:".hero",start:"30% top",end:"bottom top",scrub:true}});
+document.querySelectorAll("[data-split]").forEach(el=>{if(el.closest(".hero"))return;ScrollTrigger.create({trigger:el,start:"top 88%",once:true,onEnter:()=>reveal(el)})});
+gsap.utils.toArray("[data-reveal]").forEach(el=>gsap.from(el,{y:50,autoAlpha:0,duration:1.1,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 90%"}}));
+gsap.utils.toArray("[data-speed]").forEach(el=>gsap.to(el,{yPercent:()=>+el.dataset.speed*100,ease:"none",scrollTrigger:{trigger:el,start:"top bottom",end:"bottom top",scrub:true}}));
+document.querySelectorAll("[data-count]").forEach(el=>{const v=+el.dataset.count,d=+(el.dataset.dec||0),o={v:0};
+  ScrollTrigger.create({trigger:el,start:"top 90%",once:true,onEnter:()=>gsap.to(o,{v,duration:2,ease:"power2.out",onUpdate:()=>el.textContent=(d?o.v.toFixed(d):Math.round(o.v).toLocaleString("ru-RU"))+(el.dataset.suf||"")})})});
+gsap.matchMedia().add("(min-width: 861px)",()=>{const tr=document.querySelector(".gtrack");
+  gsap.to(tr,{x:()=>-(tr.scrollWidth-innerWidth),ease:"none",scrollTrigger:{trigger:".gal",start:"top top",end:()=>"+="+(tr.scrollWidth-innerWidth),pin:true,scrub:1,invalidateOnRefresh:true}})});
+const mqs=[...document.querySelectorAll("[data-mq]")];
+gsap.ticker.add(()=>{const v=lenis?lenis.velocity:0;mqs.forEach(m=>{const h=m.scrollWidth/3;m._x=(m._x||0)-(.8+Math.abs(v)*.3);if(h&&m._x<=-h)m._x+=h;m.style.transform="translate3d("+m._x+"px,0,0)"})});
+/* hover image */
+const fl=document.querySelector(".float"),fimgs=[...fl.querySelectorAll("img")];let fx=0,fy=0,cx=0,cy=0;
+addEventListener("pointermove",e=>{fx=e.clientX;fy=e.clientY},{passive:true});
+gsap.ticker.add(()=>{cx+=(fx-cx)*.12;cy+=(fy-cy)*.12;fl.style.left=cx+"px";fl.style.top=cy+"px"});
+document.querySelectorAll(".it").forEach(it=>{it.addEventListener("pointerenter",()=>{fl.classList.add("on");fimgs.forEach((im,k)=>im.classList.toggle("on",k==it.dataset.img))});it.addEventListener("pointerleave",()=>fl.classList.remove("on"))});
+document.querySelectorAll("[data-chips]").forEach(g=>g.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;g.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b))}));
+</script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kohvik Hommik — Tallinn</title>
+<meta name="description" content="Демо-сайт кофейни от студии TLN Web.">
+<meta name="theme-color" content="#f6f5f2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5f2;--card:#ffffff;--ink:#121212;--mut:#6f6f6b;--line:rgba(18,18,18,.1);--acc:#9a6b4b;--ok:#2f9e5b;
+  --sans:"Inter Tight",system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif;--pad:clamp(16px,4.5vw,72px);--max:1320px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+::selection{background:var(--ink);color:var(--bg)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+
+/* demo bar + studio pill */
+.dbar{background:#121212;color:#bdbdbd;font-size:12px;display:flex;justify-content:center;gap:10px;padding:8px 12px;text-align:center}
+.dbar a{color:#fff;font-weight:600}
+.tln{position:fixed;left:16px;bottom:16px;z-index:80;display:flex;align-items:center;gap:10px;background:#0b0c10;color:#fff;border-radius:99px;padding:7px 7px 7px 16px;font:600 13px/1 var(--sans);box-shadow:0 10px 40px rgba(0,0,0,.2)}
+.tln a{background:#1d4ed8;color:#fff;border-radius:99px;padding:10px 14px}
+
+/* nav */
+nav{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0}
+.logo{font-family:var(--serif);font-size:30px;letter-spacing:-.01em;line-height:1}
+.logo span{color:var(--acc)}
+.nl{display:flex;gap:34px;font-size:15px;color:var(--mut)}
+.nl a:hover{color:var(--ink)}
+.lang{display:flex;gap:2px;border:1px solid var(--line);border-radius:99px;padding:3px}
+.lang button{padding:6px 12px;border-radius:99px;font-size:12px;font-weight:600;color:var(--mut)}
+.lang button.on{background:var(--ink);color:var(--bg)}
+
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;transition:opacity .2s}
+.btn:hover{opacity:.85}
+.btn.line{background:transparent;color:var(--ink);border:1px solid rgba(18,18,18,.25)}
+.btn.line:hover{opacity:1;border-color:var(--ink)}
+
+/* hero */
+.hero{padding:clamp(40px,7vw,96px) 0 0}
+.htop{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(24px,5vw,80px);align-items:end}
+.status{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:500;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:7px 14px;margin-bottom:28px;background:var(--card)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.status.closed i{background:#c2410c}
+h1{font-weight:500;font-size:clamp(48px,7.4vw,124px);line-height:.95;letter-spacing:-.045em}
+h1 em,.h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.hsub{color:var(--mut);font-size:clamp(16px,1.3vw,18px);max-width:420px;margin-bottom:28px}
+.hcta{display:flex;gap:10px;flex-wrap:wrap}
+.hpic{margin-top:clamp(40px,6vw,80px);aspect-ratio:21/9;border-radius:24px;overflow:hidden;background:#e7e3dc}
+.hpic img{width:100%;height:100%;object-fit:cover}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.facts div{padding:28px 0;display:flex;align-items:baseline;gap:14px}
+.facts div+div{padding-left:28px;border-left:1px solid var(--line)}
+.facts b{font-weight:500;font-size:clamp(28px,3vw,44px);letter-spacing:-.03em;line-height:1}
+.facts small{color:var(--mut);font-size:14px;line-height:1.35}
+
+/* sections */
+section{padding:clamp(80px,10vw,150px) 0}
+.kick{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.kick::before{content:"";width:24px;height:1px;background:var(--ink)}
+.h2{font-weight:500;font-size:clamp(38px,5vw,76px);line-height:1;letter-spacing:-.04em}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,64px)}
+
+/* menu */
+.tabs{display:flex;gap:28px;border-bottom:1px solid var(--line)}
+.tabs button{padding:0 0 14px;font-size:16px;font-weight:500;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .2s,border-color .2s}
+.tabs button.on{color:var(--ink);border-color:var(--ink)}
+.mlist{display:none;grid-template-columns:1fr 1fr;column-gap:clamp(30px,6vw,96px)}
+.mlist.on{display:grid}
+.mi{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:24px 0;border-bottom:1px solid var(--line)}
+.mi b{font-weight:600;font-size:18px;letter-spacing:-.01em}
+.mi small{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.mi span.p{font-size:18px;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:2px 8px;margin-left:10px;vertical-align:3px}
+
+/* story */
+.story{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(30px,6vw,110px);align-items:start}
+.big{font-size:clamp(24px,2.6vw,38px);line-height:1.3;letter-spacing:-.02em;font-weight:400}
+.big em{font-family:var(--serif);font-style:italic}
+.nums div{padding:22px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+.nums div:first-child{padding-top:0}
+.nums b{font-weight:500;font-size:clamp(32px,3.2vw,48px);letter-spacing:-.03em;line-height:1}
+.nums small{color:var(--mut);text-align:right;max-width:180px;line-height:1.4}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.gal figure{margin:0}
+.gal .im{aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:#e7e3dc}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.gal figure:hover img{transform:scale(1.03)}
+.gal figcaption{font-size:14px;color:var(--mut);margin-top:12px}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rv{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:22px}
+.rv .st{font-size:13px;letter-spacing:3px;color:var(--ink)}
+.rv p{font-size:18px;line-height:1.5;letter-spacing:-.01em;flex:1}
+.rv b{font-weight:600;font-size:14px;display:flex;align-items:center;gap:10px}
+.rv b i{width:32px;height:32px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:13px}
+.score{display:flex;align-items:baseline;gap:10px;color:var(--mut)}
+.score b{font-size:40px;font-weight:500;color:var(--ink);letter-spacing:-.03em}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,110px);align-items:start}
+.addr{font-size:clamp(20px,1.8vw,26px);letter-spacing:-.01em;margin:24px 0 8px}
+.vp{color:var(--mut);margin-bottom:32px;max-width:440px}
+.hours div{display:flex;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.hours div:first-child{border-top:1px solid var(--line)}
+.hours div.today{font-weight:600}
+.hours div.today span:first-child::after{content:" ·";color:var(--ok)}
+
+footer{border-top:1px solid var(--line);padding:40px 0 100px}
+.fr{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--mut);font-size:14px}
+.fr .logo{color:var(--ink)}
+
+/* reveal */
+.r{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.r.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.r{opacity:1;transform:none;transition:none}}
+
+@media (max-width:900px){
+  .nl{display:none}
+  .htop,.sgrid,.visit{grid-template-columns:1fr}
+  .hpic{aspect-ratio:4/3;border-radius:18px}
+  .facts{grid-template-columns:1fr}
+  .facts div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .facts div{padding:20px 0}
+  .mlist{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr 1fr;gap:12px}
+  .revs{grid-template-columns:1fr}
+  .tln span{display:none}
+  .tln{left:auto;right:12px;padding:6px}
+}
+</style>
+</head>
+<body>
+<div class="dbar"><span data-i="bar"></span><a href="../index.html" data-i="back"></a></div>
+<div class="tln"><span data-i="tln"></span><a href="https://wa.me/37256220747?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%BA%D0%B0%D0%BA%20%D0%B4%D0%B5%D0%BC%D0%BE%20%D0%BA%D0%BE%D1%84%D0%B5%D0%B9%D0%BD%D0%B8" target="_blank" rel="noopener" data-i="tlnBtn"></a></div>
+
+<div class="wrap">
+  <nav>
+    <a href="#" class="logo">hommik<span>.</span></a>
+    <div class="nl"><a href="#menu" data-i="n1"></a><a href="#story" data-i="n2"></a><a href="#gallery" data-i="n3"></a><a href="#visit" data-i="n4"></a></div>
+    <div class="lang"><button data-l="ru" class="on">RU</button><button data-l="et">ET</button></div>
+  </nav>
+
+  <header class="hero">
+    <div class="htop">
+      <div>
+        <div class="status" id="open"><i></i><span></span></div>
+        <h1><span data-i="h1a"></span> <em data-i="h1b"></em></h1>
+      </div>
+      <div>
+        <p class="hsub" data-i="sub"></p>
+        <div class="hcta"><a href="#menu" class="btn" data-i="cta"></a><a href="#visit" class="btn line" data-i="cta2"></a></div>
+      </div>
+    </div>
+    <div class="hpic"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=2000&q=75" alt="" fetchpriority="high"></div>
+    <div class="facts">
+      <div><b>06:58</b><small data-i="x1"></small></div>
+      <div><b>120+</b><small data-i="x2"></small></div>
+      <div><b>4.8</b><small data-i="x3"></small></div>
+    </div>
+  </header>
+
+  <section id="menu">
+    <div class="shead r">
+      <div><div class="kick" data-i="mK"></div><h2 class="h2" data-i="mT"></h2></div>
+      <div class="tabs" role="tablist"><button class="on" data-tab="0" data-i="t1"></button><button data-tab="1" data-i="t2"></button><button data-tab="2" data-i="t3"></button></div>
+    </div>
+    <div class="mlist on">
+      <div class="mi"><div><b>Espresso</b><small data-i="k1d"></small></div><span class="p">2.50 €</span></div>
+      <div class="mi"><div><b>Cappuccino</b><small data-i="k2d"></small></div><span class="p">3.80 €</span></div>
+      <div class="mi"><div><b>Flat white</b><span class="tag" data-i="hit"></span><small data-i="k3d"></small></div><span class="p">4.00 €</span></div>
+      <div class="mi"><div><b data-i="k4"></b><small data-i="k4d"></small></div><span class="p">4.50 €</span></div>
+      <div class="mi"><div><b>Matcha latte</b><small data-i="k5d"></small></div><span class="p">4.80 €</span></div>
+      <div class="mi"><div><b>Filter</b><small data-i="k6d"></small></div><span class="p">3.20 €</span></div>
+    </div>
+    <div class="mlist">
+      <div class="mi"><div><b data-i="b1"></b><small data-i="b1d"></small></div><span class="p">7.90 €</span></div>
+      <div class="mi"><div><b data-i="b2"></b><span class="tag" data-i="hit"></span><small data-i="b2d"></small></div><span class="p">8.50 €</span></div>
+      <div class="mi"><div><b data-i="b3"></b><small data-i="b3d"></small></div><span class="p">6.50 €</span></div>
+      <div class="mi"><div><b data-i="b4"></b><small data-i="b4d"></small></div><span class="p">9.90 €</span></div>
+    </div>
+    <div class="mlist">
+      <div class="mi"><div><b data-i="d1"></b><span class="tag" data-i="hit"></span><small data-i="d1d"></small></div><span class="p">3.20 €</span></div>
+      <div class="mi"><div><b data-i="d2"></b><small data-i="d2d"></small></div><span class="p">4.50 €</span></div>
+      <div class="mi"><div><b>Croissant</b><small data-i="d3d"></small></div><span class="p">2.80 €</span></div>
+      <div class="mi"><div><b data-i="d4"></b><small data-i="d4d"></small></div><span class="p">4.20 €</span></div>
+    </div>
+  </section>
+</div>
+
+<section id="story" class="story">
+  <div class="wrap sgrid">
+    <div class="r"><div class="kick" data-i="sK"></div><p class="big" data-i="sT"></p></div>
+    <div class="nums r">
+      <div><b>2019</b><small data-i="y1"></small></div>
+      <div><b>3</b><small data-i="y2"></small></div>
+      <div><b>0 %</b><small data-i="y3"></small></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section id="gallery">
+    <div class="shead r"><div><div class="kick" data-i="gK"></div><h2 class="h2" data-i="gT"></h2></div></div>
+    <div class="gal">
+      <figure class="r"><div class="im"><img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=800&q=70" alt="" loading="lazy"></div><figcaption data-i="g1"></figcaption></figure>
+      <figure class="r"><div class="im"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=70" alt="" loading="lazy"></div><figcaption data-i="g2"></figcaption></figure>
+      <figure class="r"><div class="im"><img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?auto=format&fit=crop&w=800&q=70" alt="" loading="lazy"></div><figcaption data-i="g3"></figcaption></figure>
+      <figure class="r"><div class="im"><img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=800&q=70" alt="" loading="lazy"></div><figcaption data-i="g4"></figcaption></figure>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="shead r"><div><div class="kick" data-i="rK"></div><h2 class="h2" data-i="rT"></h2></div><div class="score"><b>4.8</b><span data-i="rS"></span></div></div>
+    <div class="revs" id="revs"></div>
+  </section>
+
+  <section id="visit" class="visit" style="padding-top:0">
+    <div class="r">
+      <div class="kick" data-i="vK"></div>
+      <h2 class="h2" data-i="vT"></h2>
+      <p class="addr">Näidise 5, Tallinn</p>
+      <p class="vp" data-i="vP"></p>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Tallinn" target="_blank" rel="noopener" data-i="route"></a>
+    </div>
+    <div class="hours r" id="hours"></div>
+  </section>
+</div>
+
+<footer><div class="wrap fr"><span class="logo">hommik<span>.</span></span><span data-i="foot"></span><span>Design: TLN Web</span></div></footer>
+
+<script>
+const T={ru:{bar:"Демо-сайт от студии TLN Web · компания вымышленная",back:"← на сайт студии",tln:"Хотите такой сайт? Сделаем за 7 дней",tlnBtn:"Связаться",
+n1:"Меню",n2:"О нас",n3:"Атмосфера",n4:"Как найти",openY:"Открыто · до ",openN:"Закрыто · откроемся в ",
+h1a:"Утро начинается",h1b:"здесь.",sub:"Кофейня в Таллинне: свежая обжарка каждый день, завтраки до вечера и выпечка из нашей печи.",cta:"Смотреть меню",cta2:"Как добраться",
+x1:"первая булочка выходит из печи",x2:"чашек кофе в день",x3:"средняя оценка в Google",
+mK:"Меню",mT:"Просто и вкусно",t1:"Кофе",t2:"Завтраки",t3:"Выпечка",hit:"хит",
+k1d:"Двойной, на зёрнах дня",k2d:"Молоко или овсяное",k3d:"Бархатный и крепкий",k4:"Латте с корицей",k4d:"Тёплый и пряный",k5d:"Японский чай маття",k6d:"Воронка, зерно недели",
+b1:"Овсянка с ягодами",b1d:"Мёд, орехи, сезонные ягоды",b2:"Тост с авокадо",b2d:"Яйцо пашот, микрозелень",b3:"Сырники",b3d:"Со сметаной и вареньем",b4:"Завтрак «Hommik»",b4d:"Яйца, бекон, тосты, салат",
+d1:"Булочка с корицей",d1d:"Прямо из печи",d2:"Морковный торт",d2d:"С крем-чизом",d3d:"Французское масло",d4:"Чизкейк",d4d:"Нью-Йорк",
+sK:"О нас",sT:"Мы открылись в 2019 году с одной кофемашиной. Сегодня сами обжариваем зерно, печём булочки на рассвете и знаем постоянных гостей по имени.",
+y1:"год открытия",y2:"вида зерна собственной обжарки",y3:"сахара в нашей фирменной выпечке — только мёд",
+gK:"Атмосфера",gT:"Заходите на чашку",g1:"Зал",g2:"Наш кофе",g3:"Бариста",g4:"Обжарка",
+rK:"Отзывы",rT:"Гости о нас",rS:"из 5 · Google",
+revs:[["Лучшие булочки с корицей в городе. Прихожу каждую субботу.","Liis"],["Отличный кофе и тихая атмосфера — удобно работать с ноутбуком.","Дмитрий"],["Флэт уайт — 10 из 10. Теперь только сюда.","Markus"]],
+vK:"Адрес",vT:"Как нас найти",vP:"3 минуты от Старого города. Есть терраса и места для ноутбука.",route:"Построить маршрут",
+days:["Вс","Пн","Вт","Ср","Чт","Пт","Сб"],foot:"© 2026 Kohvik Hommik — вымышленная компания"},
+et:{bar:"TLN Web stuudio demoleht · ettevõte on väljamõeldud",back:"← stuudio lehele",tln:"Tahate sellist lehte? Teeme 7 päevaga",tlnBtn:"Võta ühendust",
+n1:"Menüü",n2:"Meist",n3:"Õhkkond",n4:"Asukoht",openY:"Avatud · kuni ",openN:"Suletud · avame ",
+h1a:"Hommik algab",h1b:"siin.",sub:"Kohvik Tallinnas: värske röst iga päev, hommikusöök õhtuni ja küpsetised meie ahjust.",cta:"Vaata menüüd",cta2:"Kuidas leida",
+x1:"esimene sai tuleb ahjust",x2:"tassi kohvi päevas",x3:"keskmine hinne Google'is",
+mK:"Menüü",mT:"Lihtne ja maitsev",t1:"Kohv",t2:"Hommikusöök",t3:"Küpsetised",hit:"hitt",
+k1d:"Topelt, päeva oad",k2d:"Piim või kaerapiim",k3d:"Pehme ja kange",k4:"Kaneelilatte",k4d:"Soe ja vürtsikas",k5d:"Jaapani matcha tee",k6d:"Lehter, nädala oad",
+b1:"Kaerahelbepuder",b1d:"Mesi, pähklid, hooaja marjad",b2:"Avokaadoröstsai",b2d:"Poširitud muna, mikrorohelised",b3:"Kohupiimapannkoogid",b3d:"Hapukoore ja moosiga",b4:"Hommikusöök «Hommik»",b4d:"Munad, peekon, röstsai, salat",
+d1:"Kaneelisai",d1d:"Otse ahjust",d2:"Porgandikook",d2d:"Toorjuustukreemiga",d3d:"Prantsuse või",d4:"Juustukook",d4d:"New York",
+sK:"Meist",sT:"Avasime 2019. aastal ühe kohvimasinaga. Täna röstime ise ube, küpsetame saiu koidikul ja teame püsikülalisi nimepidi.",
+y1:"avamise aasta",y2:"sorti oma rösti ube",y3:"suhkrut meie küpsetistes — ainult mesi",
+gK:"Õhkkond",gT:"Astuge tassikesele läbi",g1:"Saal",g2:"Meie kohv",g3:"Barista",g4:"Röstimine",
+rK:"Arvustused",rT:"Külalised meist",rS:"5-st · Google",
+revs:[["Linna parimad kaneelisaiad. Käin igal laupäeval.","Liis"],["Suurepärane kohv ja vaikne õhkkond — mugav sülearvutiga töötada.","Dmitri"],["Flat white — 10/10. Nüüd ainult siia.","Markus"]],
+vK:"Aadress",vT:"Kuidas meid leida",vP:"3 minutit Vanalinnast. On terrass ja kohad sülearvutiga töötamiseks.",route:"Teekond",
+days:["P","E","T","K","N","R","L"],foot:"© 2026 Kohvik Hommik — väljamõeldud ettevõte"}};
+const HRS=[[9,18],[8,19],[8,19],[8,19],[8,19],[8,20],[9,18]];
+const pad=n=>String(n).padStart(2,"0");
+function tallinnNow(){const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Tallinn",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return{d:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday")),h:+g("hour")%24+(+g("minute"))/60}}
+function setLang(l){document.documentElement.lang=l;const L=T[l];
+  document.querySelectorAll("[data-i]").forEach(e=>{const v=L[e.dataset.i];if(typeof v==="string")e.textContent=v});
+  document.getElementById("revs").innerHTML=L.revs.map(([t,n])=>'<div class="rv r in"><div class="st">★★★★★</div><p>'+t+'</p><b><i>'+n[0]+'</i>'+n+'</b></div>').join("");
+  const now=tallinnNow(),[o,c]=HRS[now.d],isOpen=now.h>=o&&now.h<c,op=document.getElementById("open");
+  op.classList.toggle("closed",!isOpen);op.querySelector("span").textContent=isOpen?L.openY+c+":00":L.openN+pad(now.h<o?o:HRS[(now.d+1)%7][0])+":00";
+  document.getElementById("hours").innerHTML=[1,2,3,4,5,6,0].map(d=>'<div class="'+(d===now.d?"today":"")+'"><span>'+L.days[d]+'</span><span>'+pad(HRS[d][0])+':00 – '+HRS[d][1]+':00</span></div>').join("");
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
+  try{localStorage.setItem("hommik-lang",l)}catch(e){}}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+let saved=null;try{saved=localStorage.getItem("hommik-lang")}catch(e){}
+setLang(saved||(navigator.language.startsWith("et")?"et":"ru"));
+
+/* tabs */
+const tabs=[...document.querySelectorAll(".tabs button")],lists=[...document.querySelectorAll(".mlist")];
+tabs.forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.tab;tabs.forEach(x=>x.classList.toggle("on",x===b));lists.forEach((l,k)=>l.classList.toggle("on",k===i))}));
+
+/* gentle reveal */
+const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"}):null;
+document.querySelectorAll(".r").forEach(el=>io?io.observe(el):el.classList.add("in"));
+</script>
+</body>
+</html>
