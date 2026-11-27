@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Работы — TLN Web, сайты для бизнеса в Таллинне</title>
+<meta name="description" content="Портфолио веб-студии TLN Web: сайты для ресторанов, барбершопов и детейлинга в Таллинне. Проекты для клиентов, концепты редизайна и демо.">
+<meta name="theme-color" content="#07080b">
+<link rel="canonical" href="https://tlnweb.ee/works/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tlnweb.ee/works/">
+<meta property="og:site_name" content="TLN Web">
+<meta property="og:title" content="Работы — TLN Web">
+<meta property="og:description" content="Сайты для ресторанов, барбершопов и детейлинга в Таллинне.">
+<meta property="og:image" content="https://tlnweb.ee/assets/udu-desk.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07080b; --bg2:#0d0f14; --ink:#f4f6fa; --mut:#8b919c; --line:rgba(255,255,255,.09);
+  --acc:#3b7bff; --accb:#1d4ed8; --acc2:#9db9ff; --card:#0d0f14; --disp:"Unbounded",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+  --pad:clamp(16px,4vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+::selection{background:var(--accb);color:#fff}
+.glow{position:fixed;z-index:0;pointer-events:none;width:70vmax;height:70vmax;left:50%;top:20%;transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side,rgba(59,123,255,.2),rgba(157,185,255,.06) 55%,transparent 75%);filter:blur(20px)}
+.z{position:relative;z-index:2}
+
+/* header (same as the home page) */
+header{position:fixed;top:0;left:0;right:0;z-index:60;padding:18px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:18px;transition:background .4s}
+header.solid{background:rgba(7,8,11,.74);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.logo{font-family:var(--disp);font-weight:900;font-size:20px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 18px var(--acc);display:inline-block}
+nav.links{display:flex;gap:26px;font-size:14px;color:#c9ced8}
+nav.links a{position:relative;padding:4px 0}
+nav.links a:hover,nav.links a.cur{color:#fff}
+nav.links a.cur::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;background:var(--acc)}
+.hr{display:flex;align-items:center;gap:12px}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px}
+.lang button{padding:5px 11px;font-size:12px;font-weight:600;border-radius:99px;color:var(--mut);transition:.3s}
+.lang button.on{background:var(--ink);color:#000}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:99px;background:var(--ink);color:#000;font-weight:600;font-size:14px;white-space:nowrap}
+.pill.acc{background:var(--accb);color:#fff}
+.pill.ghost{background:transparent;color:var(--ink);border:1px solid rgba(255,255,255,.25)}
+.pill .ar{display:inline-block;transition:transform .4s}
+.pill:hover .ar{transform:translateX(4px) rotate(-45deg)}
+
+/* intro */
+.intro{padding:150px var(--pad) 40px;max-width:1400px;margin:0 auto}
+.kicker{font-family:var(--disp);font-size:12px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--acc);margin-bottom:14px}
+h1{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(40px,8vw,128px);line-height:.92;letter-spacing:-.04em}
+.lead{margin-top:24px;max-width:560px;color:#b9bfca;font-size:17px}
+.stats{display:flex;gap:36px;flex-wrap:wrap;margin-top:34px}
+.stats b{display:block;font-family:var(--disp);font-size:30px;font-weight:800}
+.stats span{color:var(--mut);font-size:13px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:44px}
+.filters button{padding:10px 18px;border-radius:99px;border:1px solid var(--line);font-size:14px;font-weight:500;color:#c9ced8;transition:background .3s,color .3s,border-color .3s}
+.filters button:hover{border-color:rgba(255,255,255,.3);color:#fff}
+.filters button.on{background:var(--ink);color:#000;border-color:var(--ink)}
+
+/* grid of projects */
+.grid{max-width:1400px;margin:0 auto;padding:30px var(--pad) 120px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:22px;display:flex;flex-direction:column;transition:border-color .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.card:hover{border-color:rgba(59,123,255,.45)}
+.card[hidden]{display:none}
+.card.big{grid-column:1/-1;display:grid;grid-template-columns:1.35fr 1fr;gap:40px;align-items:center}
+.stage{position:relative;padding:4% 9% 7% 0}
+.laptop{position:relative;background:#16181e;border:1px solid rgba(255,255,255,.08);border-radius:16px 16px 6px 6px;padding:10px 10px 12px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
+.laptop::before{content:"";position:absolute;top:4px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#2a2d35}
+.laptop::after{content:"";position:absolute;left:-6%;right:-6%;bottom:-14px;height:14px;border-radius:0 0 16px 16px;background:linear-gradient(#2a2d35,#15171c)}
+.screen{aspect-ratio:16/10;overflow:hidden;border-radius:6px;background:#000;container-type:size}
+.screen img{width:100%;transform:translateY(0);transition:transform 1.2s cubic-bezier(.4,0,.2,1)}
+.card:hover .screen img{transform:translateY(calc(-100% + 100cqh));transition:transform 9s cubic-bezier(.4,0,.6,1)}
+.phone{position:absolute;right:0;bottom:0;width:24%;aspect-ratio:390/844;background:#0b0c10;border:5px solid #23262e;border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.9)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top}
+.info{padding:18px 6px 4px;display:flex;flex-direction:column;flex:1}
+.card.big .info{padding:0}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.badge{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:6px 11px;border-radius:99px}
+.badge.client{background:var(--accb);color:#fff}
+.badge.concept{background:rgba(157,185,255,.14);color:var(--acc2);border:1px solid rgba(157,185,255,.3)}
+.badge.demo{border:1px solid var(--line);color:var(--mut)}
+.badge.kind{color:var(--mut);padding-left:2px}
+.name{font-family:var(--disp);font-weight:800;font-size:clamp(22px,2.2vw,34px);line-height:1.08;letter-spacing:-.02em;margin-bottom:12px}
+.card.big .name{font-size:clamp(28px,3.4vw,52px)}
+.desc{color:#b9bfca;margin-bottom:16px;max-width:520px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tags span{font-size:12px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;color:#cdd3dd}
+.info .pill{align-self:flex-start;margin-top:auto}
+
+/* cta + footer */
+.cta{position:relative;z-index:2;background:var(--accb);color:#fff;border-radius:clamp(28px,4vw,56px) clamp(28px,4vw,56px) 0 0;padding:clamp(70px,9vw,120px) var(--pad) 60px}
+.cta .kicker{color:rgba(255,255,255,.75)}
+.cta h2{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(40px,8vw,140px);line-height:.9;letter-spacing:-.045em;max-width:1200px}
+.cta .row2{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:40px;flex-wrap:wrap}
+.cta p{max-width:420px;font-size:17px;color:rgba(255,255,255,.88)}
+.cta .pill{background:#07080b;color:#fff;padding:16px 24px;font-size:15px}
+footer{position:relative;z-index:2;background:var(--accb);color:#fff;padding:0 var(--pad) 26px}
+footer .fl{display:flex;justify-content:space-between;gap:20px;font-size:13px;border-top:1px solid rgba(255,255,255,.25);padding-top:18px;flex-wrap:wrap}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s,transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1100px){.card.big{grid-template-columns:1fr;gap:10px}.card.big .info{padding:18px 6px 4px}}
+@media (max-width:899px){
+  nav.links,.hr .pill{display:none}
+  .grid{grid-template-columns:1fr;gap:20px}
+  .card{padding:16px;border-radius:22px}
+  .intro{padding-top:120px}
+}
+@media (hover:none){.card:hover .screen img{transform:none}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.card:hover .screen img{transition:none;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<header id="hdr">
+  <a href="/" class="logo"><i></i>TLN Web</a>
+  <nav class="links">
+    <a href="/works/" class="cur" data-i="n1"></a><a href="/#services" data-i="n2"></a><a href="/#smm" data-i="n5"></a><a href="/#prices" data-i="n3"></a><a href="#contact" data-i="n4"></a>
+  </nav>
+  <div class="hr">
+    <div class="lang"><button data-l="ru" class="on">RU</button><button data-l="et">ET</button><button data-l="en">EN</button></div>
+    <a href="#contact" class="pill"><span data-i="navCta"></span><span class="ar">→</span></a>
+  </div>
+</header>
+
+<main class="z">
+  <section class="intro">
+    <div class="kicker" data-i="kicker"></div>
+    <h1 data-i="title"></h1>
+    <p class="lead" data-i="lead"></p>
+    <div class="stats">
+      <div><b>5</b><span data-i="s1"></span></div>
+      <div><b>4</b><span data-i="s2"></span></div>
+      <div><b>ET / RU / EN</b><span data-i="s3"></span></div>
+    </div>
+    <div class="filters" role="group">
+      <button class="on" data-f="all" data-i="fAll"></button>
+      <button data-f="food" data-i="fFood"></button>
+      <button data-f="barber" data-i="fBarber"></button>
+      <button data-f="auto" data-i="fAuto"></button>
+    </div>
+  </section>
+
+  <section class="grid" id="list"></section>
+</main>
+
+<section class="cta" id="contact">
+  <div class="kicker" data-i="ctaK"></div>
+  <h2 data-i="ctaH"></h2>
+  <div class="row2">
+    <p data-i="ctaP"></p>
+    <a href="/#contact" class="pill"><span data-i="navCta"></span><span class="ar">→</span></a>
+  </div>
+</section>
+<footer><div class="fl"><span data-i="foot"></span><a href="/" data-i="home"></a></div></footer>
+
+<script>
+(function(){
+"use strict";
+var T={
+ ru:{n1:"Работы",n2:"Услуги",n3:"Цены",n4:"Контакты",n5:"SMM",navCta:"Обсудить проект",foot:"© 2026 TLN Web · Таллинн, Эстония",home:"← На главную",
+  kicker:"Портфолио",title:"Наши работы",lead:"Сайты, которые мы сделали для бизнеса в Таллинне: проекты для клиентов, концепты редизайна для реальных заведений и демо. Наведите на экран, чтобы пролистать сайт.",
+  s1:"сайтов",s2:"реальных бизнеса",s3:"языки каждого сайта",fAll:"Все",fFood:"Рестораны и кафе",fBarber:"Барбершопы",fAuto:"Детейлинг",
+  client:"Проект для клиента",concept:"Концепт редизайна",demo:"Демо",openSite:"Открыть сайт",openDemo:"Открыть демо",
+  ctaK:"Следующий проект",ctaH:"Ваш сайт может быть здесь",ctaP:"Сделаем сайт для вашего бизнеса за 7 дней: на трёх языках, с меню, записью или бронью."},
+ et:{n1:"Tööd",n2:"Teenused",n3:"Hinnad",n4:"Kontakt",n5:"SMM",navCta:"Arutame projekti",foot:"© 2026 TLN Web · Tallinn, Eesti",home:"← Avalehele",
+  kicker:"Portfoolio",title:"Meie tööd",lead:"Kodulehed, mille oleme teinud Tallinna ettevõtetele: kliendiprojektid, päris kohtade ümberkujunduse kontseptsioonid ja demod. Vii kursor ekraanile, et lehte kerida.",
+  s1:"kodulehte",s2:"päris ettevõtet",s3:"iga lehe keeled",fAll:"Kõik",fFood:"Restoranid ja kohvikud",fBarber:"Barbershopid",fAuto:"Detailing",
+  client:"Kliendiprojekt",concept:"Ümberkujunduse kontseptsioon",demo:"Demo",openSite:"Ava leht",openDemo:"Ava demo",
+  ctaK:"Järgmine projekt",ctaH:"Sinu leht võiks olla siin",ctaP:"Teeme sinu ettevõttele kodulehe 7 päevaga: kolmes keeles, menüü, broneeringu või ajavalikuga."},
+ en:{n1:"Work",n2:"Services",n3:"Pricing",n4:"Contact",n5:"SMM",navCta:"Discuss a project",foot:"© 2026 TLN Web · Tallinn, Estonia",home:"← Home",
+  kicker:"Portfolio",title:"Our work",lead:"Websites we have built for businesses in Tallinn: client projects, redesign concepts for real venues and demos. Hover over a screen to scroll through the site.",
+  s1:"websites",s2:"real businesses",s3:"languages on every site",fAll:"All",fFood:"Restaurants & cafés",fBarber:"Barbershops",fAuto:"Detailing",
+  client:"Client project",concept:"Redesign concept",demo:"Demo",openSite:"Open website",openDemo:"Open demo",
+  ctaK:"Next project",ctaH:"Your website could be here",ctaP:"We build a website for your business in 7 days: in three languages, with a menu, booking or appointments."}
+};
+var P=[
+ {id:"kolm",type:"client",cat:"food",big:true,url:"https://kolmsibulat.netlify.app/",
+  name:{ru:"Ресторан Kolm Sibulat",et:"Restoran Kolm Sibulat",en:"Kolm Sibulat restaurant"},
+  kind:{ru:"Ресторан · Таллинн",et:"Restoran · Tallinn",en:"Restaurant · Tallinn"},
+  desc:{ru:"Сайт ресторана на трёх языках: меню, винная карта с вкладками, бронь и своя админка, где владельцы сами меняют блюда и цены.",et:"Restorani koduleht kolmes keeles: menüü, veinikaart vahekaartidega, broneering ja oma haldusliides, kus omanikud ise roogi ja hindu muudavad.",en:"A restaurant website in three languages: menu, a tabbed wine list, booking and a custom admin panel where the owners update dishes and prices themselves."},
+  tags:{ru:"Меню и вина|Админ-панель|Бронь|ET / RU / EN",et:"Menüü ja veinid|Haldusliides|Broneering|ET / RU / EN",en:"Menu & wines|Admin panel|Booking|ET / RU / EN"}},
+ {id:"udu",type:"concept",cat:"food",url:"https://udu-restaurant.pages.dev/",
+  name:{ru:"Ресторан UDU",et:"Restoran UDU",en:"UDU restaurant"},
+  kind:{ru:"Ресторан · Porto Franco",et:"Restoran · Porto Franco",en:"Restaurant · Porto Franco"},
+  desc:{ru:"Премиальный тёмный сайт: меню с фото и аллергенами, коктейльная карта, бронь прямо в систему ресторана и админка для правок.",et:"Premium tume koduleht: menüü fotode ja allergeenidega, kokteilikaart, broneering otse restorani süsteemi ja haldusliides muudatusteks.",en:"A premium dark website: a menu with photos and allergens, a cocktail list, booking straight into the restaurant's system and an admin panel for edits."},
+  tags:{ru:"Меню и аллергены|Онлайн-бронь|Админ-панель|ET / RU / EN",et:"Menüü ja allergeenid|Online-broneering|Haldusliides|ET / RU / EN",en:"Menu & allergens|Online booking|Admin panel|ET / RU / EN"}},
+ {id:"mens",type:"concept",cat:"barber",url:"https://menstradition.pages.dev/",
+  name:{ru:"Барбершоп Men's Traditions",et:"Barbershop Men's Traditions",en:"Men's Traditions barbershop"},
+  kind:{ru:"Барбершоп · Таллинн",et:"Barbershop · Tallinn",en:"Barbershop · Tallinn"},
+  desc:{ru:"Яркий стиль бренда, услуги и цены, мастера и онлайн-запись через Altegio в окне прямо на сайте.",et:"Ere brändistiil, teenused ja hinnad, meistrid ja online-broneerimine Altegio kaudu otse lehel.",en:"A bold brand style, services and prices, barbers and online booking via Altegio right on the site."},
+  tags:{ru:"Онлайн-запись|Мастера|Цены|ET / RU / EN",et:"Broneerimine|Meistrid|Hinnad|ET / RU / EN",en:"Online booking|Barbers|Prices|ET / RU / EN"}},
+ {id:"sillpolish",type:"concept",cat:"auto",url:"/demo/sillpolish.html",
+  name:{ru:"Детейлинг SILLPOLISH",et:"Detailing SILLPOLISH",en:"SILLPOLISH detailing"},
+  kind:{ru:"Детейлинг · Таллинн и Силламяэ",et:"Detailing · Tallinn ja Sillamäe",en:"Detailing · Tallinn & Sillamäe"},
+  desc:{ru:"Технологичный тёмный стиль, услуги и готовые пакеты с ценами, сравнение до и после и запись онлайн.",et:"Tehnoloogiline tume stiil, teenused ja valmispaketid hindadega, enne/pärast võrdlus ja online-broneerimine.",en:"A techy dark style, services and ready-made packages with prices, a before/after comparison and online booking."},
+  tags:{ru:"Пакеты|До / после|Запись|RU / ET",et:"Paketid|Enne / pärast|Broneerimine|RU / ET",en:"Packages|Before / after|Booking|RU / ET"}},
+ {id:"barber",type:"demo",cat:"barber",url:"/demo/barber.html",
+  name:{ru:"Барбершоп HABE",et:"Barbershop HABE",en:"HABE barbershop"},
+  kind:{ru:"Барбершоп",et:"Barbershop",en:"Barbershop"},
+  desc:{ru:"Тёмный «редакционный» стиль, прайс с фото при наведении, мастера и онлайн-запись за минуту.",et:"Tume ajakirjastiil, hinnakiri piltidega, meistrid ja online-broneerimine minutiga.",en:"Dark editorial style, a price list with photos on hover, barbers and online booking in a minute."},
+  tags:{ru:"Онлайн-запись|Прайс|Мастера|RU / ET",et:"Broneerimine|Hinnakiri|Meistrid|RU / ET",en:"Online booking|Price list|Barbers|RU / ET"}}
+];
+var list=document.getElementById("list"), root=document.documentElement, lang="ru", filter="all";
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+function render(){
+  var t=T[lang];
+  list.innerHTML=P.map(function(p){
+    var ext=/^https?:/.test(p.url);
+    return '<article class="card rv'+(p.big?' big':'')+'" data-cat="'+p.cat+'"'+(filter!=="all"&&p.cat!==filter?' hidden':'')+'>'+
+      '<a class="stage" href="'+p.url+'"'+(ext?' target="_blank" rel="noopener"':'')+' aria-label="'+esc(p.name[lang])+'">'+
+        '<div class="laptop"><div class="screen"><img src="/assets/works/'+p.id+'-long.jpg" alt="'+esc(p.name[lang])+'" loading="lazy" width="900" height="2110"></div></div>'+
+        '<div class="phone"><img src="/assets/works/'+p.id+'-mob.jpg" alt="" loading="lazy" width="390" height="844"></div>'+
+      '</a>'+
+      '<div class="info">'+
+        '<div class="badges"><span class="badge '+p.type+'">'+t[p.type]+'</span><span class="badge kind">'+esc(p.kind[lang])+'</span></div>'+
+        '<h2 class="name">'+esc(p.name[lang])+'</h2>'+
+        '<p class="desc">'+esc(p.desc[lang])+'</p>'+
+        '<div class="tags">'+p.tags[lang].split("|").map(function(x){return "<span>"+esc(x)+"</span>"}).join("")+'</div>'+
+        '<a class="pill '+(p.type==="demo"?"ghost":"acc")+'" href="'+p.url+'"'+(ext?' target="_blank" rel="noopener"':'')+'><span>'+(p.type==="demo"?t.openDemo:t.openSite)+'</span><span class="ar">→</span></a>'+
+      '</div></article>';
+  }).join("");
+  observe();
+}
+function setLang(l){
+  lang=T[l]?l:"ru"; root.lang=lang;
+  document.querySelectorAll("[data-i]").forEach(function(e){var v=T[lang][e.dataset.i]; if(v!==undefined) e.textContent=v;});
+  document.querySelectorAll(".lang button").forEach(function(b){b.classList.toggle("on",b.dataset.l===lang)});
+  document.title=T[lang].title+" — TLN Web";
+  try{localStorage.setItem("tln-lang",lang)}catch(e){}
+  render();
+}
+document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.l)})});
+document.querySelectorAll(".filters button").forEach(function(b){b.addEventListener("click",function(){
+  filter=b.dataset.f;
+  document.querySelectorAll(".filters button").forEach(function(x){x.classList.toggle("on",x===b)});
+  document.querySelectorAll(".card").forEach(function(c){c.hidden=filter!=="all"&&c.dataset.cat!==filter});
+})});
+var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"}):null;
+function observe(){document.querySelectorAll(".rv:not(.in)").forEach(function(el){io?io.observe(el):el.classList.add("in")})}
+var hdr=document.getElementById("hdr");
+addEventListener("scroll",function(){hdr.classList.toggle("solid",scrollY>30)},{passive:true});
+var saved="ru"; try{saved=localStorage.getItem("tln-lang")||((navigator.language||"").slice(0,2)==="et"?"et":(navigator.language||"").slice(0,2)==="en"?"en":"ru")}catch(e){}
+setLang(saved);
+})();
+</script>
+</body>
+</html>
